@@ -17,6 +17,9 @@ public interface FamiliaRepository extends JpaRepository<FamiliaSolicitante, Lon
 
     Optional<FamiliaSolicitante> findByNumeroSolicitud(String numeroSolicitud);
 
+    /** Sprint 10: la solicitud que pertenece a la cuenta de una familia. */
+    Optional<FamiliaSolicitante> findFirstByCuentaUsuario(String cuentaUsuario);
+
     /**
      * Busqueda con filtros opcionales, igual que en el Sprint 3: cada
      * condicion se apaga sola cuando su parametro llega en null, asi una

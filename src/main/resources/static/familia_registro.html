@@ -396,6 +396,29 @@
       </div>
     </section>
 
+    <!-- 7. ACCESO EN LÍNEA (Sprint 10). Solo en la solicitud pública:
+         la familia crea su acceso para seguir su proceso en "Mi proceso". -->
+    <section class="sec" id="sec-cuenta" hidden>
+      <h2><span class="n" aria-hidden="true">7</span> Tu acceso para seguir la solicitud</h2>
+      <p class="sec-nota">Con tu correo y una contraseña podrás entrar cuando quieras y ver en qué etapa va tu solicitud, quién la atiende y qué sigue, sin tener que llamar a la oficina.</p>
+      <div class="rejilla">
+        <div class="field full">
+          <p class="hint">Tu usuario será el correo del solicitante principal (sección 1).</p>
+        </div>
+        <div class="field">
+          <label for="clave">Contraseña <span class="req" aria-hidden="true">*</span></label>
+          <input type="password" id="clave" name="clave" maxlength="72" autocomplete="new-password" disabled aria-describedby="h-clave">
+          <p class="hint" id="h-clave">Al menos 8 caracteres, con letras y números.</p>
+          <p class="error" id="e-clave"></p>
+        </div>
+        <div class="field">
+          <label for="clave_confirmacion">Repite la contraseña <span class="req" aria-hidden="true">*</span></label>
+          <input type="password" id="clave_confirmacion" name="clave_confirmacion" maxlength="72" autocomplete="new-password" disabled>
+          <p class="error" id="e-clave_confirmacion"></p>
+        </div>
+      </div>
+    </section>
+
     <div class="actions">
       <a class="btn btn-secondary" href="familias.html">Cancelar</a>
       <button type="submit" class="btn btn-primary" id="btn-guardar">Registrar solicitud</button>

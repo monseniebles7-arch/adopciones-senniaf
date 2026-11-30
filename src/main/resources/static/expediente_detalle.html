@@ -146,23 +146,60 @@
     <!-- ============ Sprint 9 · HU-08.1 · Familias compatibles (Equipo Técnico) ============ -->
     <section class="bloque busqueda-familias" id="bloque-busqueda" aria-labelledby="t-busqueda" hidden>
       <h2 id="t-busqueda">Familias compatibles</h2>
-      <p class="hint">Familias idóneas de la lista de espera que aceptan a un menor de esta edad, en el orden de la lista.</p>
+      <p class="hint">Familias idóneas de la lista de espera que pueden recibir a este menor. El sistema muestra y explica; la decisión de a quién proponer es del Equipo Técnico. Cada búsqueda queda registrada.</p>
+
+      <fieldset class="filtros-busqueda">
+        <legend>Refinar la búsqueda (HU-08.2)</legend>
+        <p class="hint">La edad siempre se aplica. Los demás filtros vienen encendidos; apágalos solo con un motivo (por ejemplo, si el juzgado resolvió que los hermanos no irán juntos).</p>
+        <div class="filtros-fila">
+          <label class="check"><input type="checkbox" id="f-sexo" checked> <span>Sexo del menor</span></label>
+          <label class="check"><input type="checkbox" id="f-hermanos" checked> <span>Grupo de hermanos</span></label>
+          <label class="check"><input type="checkbox" id="f-necesidades" checked> <span>Necesidades especiales</span></label>
+          <label class="orden-busqueda" for="f-orden">Orden
+            <select id="f-orden">
+              <option value="espera">Lista de espera (quien espera más, primero)</option>
+              <option value="cercania">Cercanía de edad</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
       <button type="button" class="btn btn-primary" id="btn-buscar-familias">Buscar familias compatibles</button>
       <p class="nota-busqueda" id="busqueda-resumen" role="status" hidden></p>
+      <ul class="avisos-busqueda" id="busqueda-avisos" hidden></ul>
       <div class="tabla-envoltura" id="busqueda-tabla" hidden>
-        <table class="expedientes">
+        <table class="expedientes tabla-coincidencias">
           <thead>
             <tr>
-              <th scope="col">Lugar en la lista</th>
-              <th scope="col">Solicitud</th>
+              <th scope="col">#</th>
               <th scope="col">Familia</th>
-              <th scope="col">Edad que acepta</th>
-              <th scope="col">Idónea desde</th>
+              <th scope="col">Por qué coincide (HU-08.3)</th>
+              <th scope="col"><span class="sr-only">Acciones</span></th>
             </tr>
           </thead>
           <tbody id="busqueda-filas"></tbody>
         </table>
       </div>
+
+      <article class="ficha-candidata" id="ficha-candidata" aria-labelledby="ficha-titulo" tabindex="-1" hidden>
+        <header>
+          <p class="eyebrow">Ficha resumida de la familia candidata (HU-08.5)</p>
+          <h3 id="ficha-titulo">—</h3>
+          <button type="button" class="btn btn-secondary btn-chico" id="btn-cerrar-ficha">Cerrar ficha</button>
+        </header>
+        <div class="ficha-cuerpo" id="ficha-cuerpo"></div>
+        <p class="hint" id="ficha-aviso"></p>
+        <div class="ficha-acciones">
+          <a class="btn btn-secondary" id="ficha-completa" href="#">Abrir la solicitud completa</a>
+          <button type="button" class="btn btn-secondary" id="btn-imprimir-ficha">Imprimir ficha</button>
+        </div>
+      </article>
+
+      <details class="historial-busquedas" id="historial-busquedas">
+        <summary>Búsquedas anteriores de este menor (HU-08.4)</summary>
+        <p class="hint" id="busquedas-vacio">Todavía no se ha buscado familias para este menor.</p>
+        <ol class="lista-busquedas" id="lista-busquedas"></ol>
+      </details>
     </section>
 
     <section class="bloque" aria-labelledby="t1">

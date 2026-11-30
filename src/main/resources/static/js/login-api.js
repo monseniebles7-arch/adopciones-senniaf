@@ -11,7 +11,9 @@
   const boton = document.getElementById('btn-entrar');
 
   /* Si ya hay sesión válida, no tiene sentido mostrar el login */
-  if (!Sesion.vencida()) { location.replace('bienvenida.html'); return; }
+  /* Sprint 10: la familia entra a su panel; el personal, al inicio de siempre. */
+  const destino = rol => rol === 'FAMILIA' ? 'mi_proceso.html' : 'bienvenida.html';
+  if (!Sesion.vencida()) { location.replace(destino(Sesion.rol())); return; }
 
   function avisar(msg) {
     texto.textContent = msg;
@@ -34,7 +36,9 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          username: form.username.value.trim(),
+          /* Las cuentas de familia son su correo, guardado en minúsculas. */
+          username: form.username.value.trim().indexOf('@') > -1
+            ? form.username.value.trim().toLowerCase() : form.username.value.trim(),
           password: form.password.value
         })
       });
@@ -52,7 +56,7 @@
 
       const datos = await r.json();
       Sesion.guardar(datos.token, datos.nombreCompleto);
-      location.href = 'bienvenida.html';
+      location.href = destino(datos.rol);
 
     } catch (err) {
       avisar('No se pudo conectar con el servidor. Revisa que la aplicación esté corriendo.');

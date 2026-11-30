@@ -15,5 +15,6 @@ public enum TipoEvento {
     CAMBIO_ESTADO,
     DOCUMENTO,     // HU-04: adjuntar o descargar un documento
     DICTAMEN,      // HU-06.1: dictamen de idoneidad de una familia
-    ESTADO_JURIDICO // HU-07.2: el Juez cambio la etapa juridica del menor
+    ESTADO_JURIDICO, // HU-07.2: el Juez cambio la etapa juridica del menor
+    BUSQUEDA_FAMILIAS // HU-08.4: el Equipo Tecnico busco familias para el menor
 }

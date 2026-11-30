@@ -19,6 +19,18 @@
     document.querySelector('a.btn-secondary').href = 'index.html';
     document.querySelector('a.btn-secondary').textContent = 'Volver al inicio';
     document.querySelector('[name="declaracion_trazabilidad"]').closest('label').querySelector('span').innerHTML = 'Entiendo que el sistema registrará la fecha y hora de envío de esta solicitud. <span class="req" aria-hidden="true">*</span>';
+    /* Sprint 10: la familia crea su acceso. El correo pasa a ser obligatorio
+       porque es su usuario. */
+    document.getElementById('sec-cuenta').hidden = false;
+    ['clave', 'clave_confirmacion'].forEach(n => {
+      const campo = document.getElementById(n);
+      campo.disabled = false;
+      campo.required = true;
+    });
+    const correo = document.getElementById('correo');
+    correo.required = true;
+    const etiqueta = document.querySelector('label[for="correo"]');
+    if (etiqueta) etiqueta.innerHTML = 'Correo electrónico (será tu usuario) <span class="req" aria-hidden="true">*</span>';
   }
 
   const form = document.getElementById('form-familia');
@@ -46,9 +58,19 @@
     const parametros = new URLSearchParams(location.search);
     if (publico) {
       document.getElementById('mensaje-creada').textContent = 'Tu solicitud fue recibida. Número de solicitud:';
-      document.getElementById('mensaje-asignacion').textContent = parametros.get('pendiente') === '1'
+      const asignacion = parametros.get('pendiente') === '1'
         ? 'Está guardada y pendiente de asignación; se asignará automáticamente cuando haya un Técnico disponible.'
         : 'Un Técnico del equipo quedó a cargo de atenderla.';
+      const mensaje = document.getElementById('mensaje-asignacion');
+      mensaje.textContent = asignacion;
+      if (parametros.get('acceso') === '1') {
+        mensaje.appendChild(document.createTextNode(' Ya puedes seguir tu proceso: '));
+        const enlace = document.createElement('a');
+        enlace.href = 'login.html';
+        enlace.textContent = 'inicia sesión con tu correo';
+        mensaje.appendChild(enlace);
+        mensaje.appendChild(document.createTextNode('.'));
+      }
     } else {
       document.getElementById('mensaje-creada').textContent = 'Solicitud registrada correctamente. Número:';
     }
@@ -126,6 +148,13 @@
 
     if (el.name === 'correo' && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(el.value.trim())) {
       return 'El correo no tiene un formato válido.';
+    }
+
+    if (el.name === 'clave' && (el.value.length < 8 || !/[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(el.value) || !/\d/.test(el.value))) {
+      return 'Usa al menos 8 caracteres, con letras y números.';
+    }
+    if (el.name === 'clave_confirmacion' && el.value !== form.clave.value) {
+      return 'Las dos contraseñas no coinciden.';
     }
 
     if (el.name === 'edad_minima' || el.name === 'edad_maxima') {
@@ -272,6 +301,11 @@
       if (r.status === 403) { fallar('Tu rol no tiene permiso para registrar familias. La solicitud no se guardó.'); return; }
       if (r.status === 409) {
         const detalle = await r.json().catch(() => ({}));
+        if ((detalle.campos || []).indexOf('correo') > -1) {
+          fallar(detalle.error || 'Ese correo ya tiene un acceso.');
+          marcar(form.correo, 'Este correo ya tiene un acceso: inicia sesión o usa otro.');
+          return;
+        }
         fallar(detalle.error || 'Ya existe una solicitud con uno de esos documentos. Contacta al equipo técnico para actualizarla.');
         marcar(form.numero_documento, 'Documento ya registrado en otra solicitud.');
         if (form.segundo_numero_documento && !form.segundo_numero_documento.disabled) {
@@ -299,6 +333,7 @@
       if (publico) {
         consulta.set('publico', '1');
         if (familia.asignacionPendiente) consulta.set('pendiente', '1');
+        if (familia.accesoCreado) consulta.set('acceso', '1');
       }
       consulta.set('creada', familia.numeroSolicitud);
       location.href = 'familia_registro.html?' + consulta.toString();

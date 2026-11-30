@@ -1,6 +1,7 @@
 package com.senniaf.adopciones.controller;
 
 import com.senniaf.adopciones.model.FamiliaSolicitante;
+import com.senniaf.adopciones.service.CuentaFamiliaService;
 import com.senniaf.adopciones.service.FamiliaService;
 import com.senniaf.adopciones.service.TokenFormularioSolicitud;
 import org.springframework.http.HttpStatus;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -21,11 +23,14 @@ public class SolicitudPublicaFamiliaController {
 
     private final FamiliaService servicio;
     private final TokenFormularioSolicitud tokenFormulario;
+    private final CuentaFamiliaService cuentas;
 
     public SolicitudPublicaFamiliaController(FamiliaService servicio,
-                                             TokenFormularioSolicitud tokenFormulario) {
+                                             TokenFormularioSolicitud tokenFormulario,
+                                             CuentaFamiliaService cuentas) {
         this.servicio = servicio;
         this.tokenFormulario = tokenFormulario;
+        this.cuentas = cuentas;
     }
 
     @GetMapping("/token")
@@ -42,7 +47,12 @@ public class SolicitudPublicaFamiliaController {
             return ResponseEntity.badRequest().body(Map.of("error", "Recarga el formulario e inténtalo nuevamente."));
         }
 
-        List<String> malos = servicio.validar(datos);
+        // Sprint 10: si la familia pidio su acceso, el correo pasa a ser su usuario.
+        boolean conCuenta = cuentas.pideCuenta(datos);
+        List<String> malos = new ArrayList<>(servicio.validar(datos));
+        if (conCuenta) {
+            cuentas.validarCuenta(datos).stream().filter(c -> !malos.contains(c)).forEach(malos::add);
+        }
         if (!malos.isEmpty()) {
             return ResponseEntity.badRequest()
                     .body(Map.of("error", "Datos invalidos", "campos", malos));
@@ -56,10 +66,17 @@ public class SolicitudPublicaFamiliaController {
                                  "campos", List.of("numero_documento", "segundo_numero_documento")));
         }
 
-        FamiliaSolicitante creada = servicio.crear(datos, null);
+        if (conCuenta && cuentas.correoEnUso(datos)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("error", "Ese correo ya tiene un acceso. Inicia sesión con él o usa otro correo.",
+                                 "campos", List.of("correo")));
+        }
+
+        FamiliaSolicitante creada = conCuenta ? cuentas.crearConCuenta(datos) : servicio.crear(datos, null);
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                 "numeroSolicitud", creada.getNumeroSolicitud(),
-                "asignacionPendiente", creada.getTecnicoAsignado() == null));
+                "asignacionPendiente", creada.getTecnicoAsignado() == null,
+                "accesoCreado", conCuenta));
     }
 
     private static String texto(Object valor) {

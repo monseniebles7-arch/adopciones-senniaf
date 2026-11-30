@@ -64,8 +64,23 @@ public class EsquemaEventos implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        // Sprint 10: estos ajustes son propios de H2. En PostgreSQL (la base
+        // en la nube) Hibernate crea las columnas de texto desde el principio.
+        if (!esH2()) {
+            log.info("Esquema: base distinta de H2, no hace falta ajustar columnas ENUM.");
+            return;
+        }
         quitarRestriccionesCheck();
         convertirColumnasEnum();
+    }
+
+    private boolean esH2() {
+        try {
+            String producto = jdbc.execute((java.sql.Connection c) -> c.getMetaData().getDatabaseProductName());
+            return producto != null && producto.toUpperCase(java.util.Locale.ROOT).contains("H2");
+        } catch (Exception ex) {
+            return true;   // ante la duda, el comportamiento de siempre
+        }
     }
 
     /** Caso a): VARCHAR con CHECK (tipo IN (...)). */

@@ -106,6 +106,7 @@ public class AuditoriaService {
             case "DICTAMEN" -> "Dictamen de idoneidad";
             case "ESTADO_JURIDICO" -> "Cambio de etapa jurídica";
             case "ALTA_USUARIO" -> "Creación de cuenta de usuario";
+            case "BUSQUEDA_FAMILIAS" -> "Búsqueda de familias compatibles";
             default -> tipo;
         };
     }

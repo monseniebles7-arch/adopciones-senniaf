@@ -1,5 +1,6 @@
 package com.senniaf.adopciones.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -32,10 +33,18 @@ public class SecurityConfig {
     private final CustomUserDetailsService userDetailsService;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
+    /**
+     * Sprint 10: la consola H2 viene apagada. Solo se abre en una maquina de
+     * desarrollo con la variable H2_CONSOLE=true (ver application.properties).
+     */
+    private final boolean consolaH2;
+
     public SecurityConfig(CustomUserDetailsService userDetailsService,
-                           JwtAuthenticationFilter jwtAuthenticationFilter) {
+                           JwtAuthenticationFilter jwtAuthenticationFilter,
+                           @Value("${spring.h2.console.enabled:false}") boolean consolaH2) {
         this.userDetailsService = userDetailsService;
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.consolaH2 = consolaH2;
     }
 
     @Bean
@@ -60,33 +69,39 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth
-                        // Pantallas y recursos del frontend. El navegador los pide
-                        // sin encabezado Authorization, asi que deben ser publicos.
-                        // No contienen datos de nadie: los expedientes viajan por la
-                        // API, que si exige token y rol.
-                        //
-                        // "/*.html" en vez de nombrar cada pagina: antes cada pantalla
-                        // nueva daba 401 hasta que alguien se acordaba de agregarla aqui
-                        // (paso en los Sprints 3 y 5). "/img/**" es para la decoracion
-                        // del Sprint 6. "/error" evita que un recurso inexistente, como
-                        // favicon.ico, se convierta en 401 en lugar de 404.
-                        .requestMatchers("/", "/*.html", "/css/**", "/js/**", "/img/**",
-                                         "/favicon.ico", "/error").permitAll()
-
-                        // La consola H2 queda abierta solo para desarrollo: se cierra en
-                        // el Sprint 11 junto con el paso de los secretos a variables de entorno.
-                        .requestMatchers("/api/auth/**", "/api/solicitudes/familias", "/api/solicitudes/familias/token", "/h2-console/**").permitAll()
-                        .requestMatchers("/api/admin/**").hasRole("ADMINISTRADOR")
-                        .requestMatchers("/api/tecnico/**").hasRole("TECNICO")
-                        .requestMatchers("/api/juez/**").hasRole("JUEZ")
-                        // El acceso a expedientes y familias corresponde al Equipo Tecnico y al Juez.
-                        // El Administrador consulta metadatos de auditoria, no fichas ni documentos.
-                        .requestMatchers("/api/expedientes", "/api/expedientes/**",
+                .authorizeHttpRequests(auth -> {
+                    // Pantallas y recursos del frontend. El navegador los pide
+                    // sin encabezado Authorization, asi que deben ser publicos.
+                    // No contienen datos de nadie: los expedientes viajan por la
+                    // API, que si exige token y rol.
+                    //
+                    // "/*.html" en vez de nombrar cada pagina: antes cada pantalla
+                    // nueva daba 401 hasta que alguien se acordaba de agregarla aqui
+                    // (paso en los Sprints 3 y 5). "/img/**" es para la decoracion
+                    // del Sprint 6. "/error" evita que un recurso inexistente, como
+                    // favicon.ico, se convierta en 401 en lugar de 404.
+                    auth.requestMatchers("/", "/*.html", "/css/**", "/js/**", "/img/**",
+                                         "/favicon.ico", "/error").permitAll();
+                    auth.requestMatchers("/api/auth/**", "/api/solicitudes/familias",
+                                         "/api/solicitudes/familias/token").permitAll();
+                    // Sprint 10: la consola H2 ya no es publica. Si esta apagada
+                    // (lo normal), la ruta exige sesion como cualquier otra.
+                    if (consolaH2) {
+                        auth.requestMatchers("/h2-console/**").permitAll();
+                    }
+                    auth.requestMatchers("/api/admin/**").hasRole("ADMINISTRADOR");
+                    auth.requestMatchers("/api/tecnico/**").hasRole("TECNICO");
+                    auth.requestMatchers("/api/juez/**").hasRole("JUEZ");
+                    // Sprint 10: el panel de la familia. Solo su propia solicitud.
+                    auth.requestMatchers("/api/familia/**").hasRole("FAMILIA");
+                    // El acceso a expedientes y familias corresponde al Equipo Tecnico y al Juez.
+                    // El Administrador consulta metadatos de auditoria, no fichas ni documentos.
+                    // Las familias tampoco: solo ven su panel.
+                    auth.requestMatchers("/api/expedientes", "/api/expedientes/**",
                                          "/api/familias", "/api/familias/**")
-                        .hasAnyRole("TECNICO", "JUEZ")
-                        .anyRequest().authenticated()
-                )
+                        .hasAnyRole("TECNICO", "JUEZ");
+                    auth.anyRequest().authenticated();
+                })
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 // Sin token -> 401 (no te identificaste).
                 // Con token pero sin el rol -> 403 (lo maneja Spring aparte).
@@ -94,8 +109,9 @@ public class SecurityConfig {
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-                // Solo necesario para poder ver la consola H2 en un iframe durante el desarrollo.
-                .headers(headers -> headers.frameOptions(frame -> frame.disable()));
+                // La consola H2 se muestra en un iframe de su mismo origen; nada
+                // de otro sitio puede incrustar las pantallas (clickjacking).
+                .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));
 
         return http.build();
     }

@@ -32,7 +32,8 @@
   const ETIQUETA = {
     ADMINISTRADOR: 'Administrador del sistema (TI / Seguridad)',
     TECNICO: 'Equipo técnico de adopciones',
-    JUEZ: 'Juez'
+    JUEZ: 'Juez',
+    FAMILIA: 'Familia solicitante'
   };
 
   const Sesion = {
@@ -66,6 +67,12 @@
     exigir(roles) {
       if (this.vencida()) { this.cerrar('sesion'); return null; }
       const d = contenido();
+      /* Sprint 10: una familia solo tiene su panel. Si abre una pantalla
+         del personal, vuelve a "Mi proceso" (el backend igual le niega los datos). */
+      if (d.rol === 'FAMILIA' && (!roles || roles.indexOf('FAMILIA') === -1)) {
+        location.replace('mi_proceso.html');
+        return null;
+      }
       if (roles && roles.indexOf(d.rol) === -1) {
         document.body.innerHTML =
           '<main style="max-width:640px;margin:0 auto;padding:60px 24px;font-family:system-ui">' +

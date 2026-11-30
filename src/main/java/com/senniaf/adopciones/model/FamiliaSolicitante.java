@@ -102,6 +102,12 @@ public class FamiliaSolicitante {
     @Column(name = "fecha_actualizacion") private LocalDateTime fechaActualizacion;
     @Column(name = "actualizado_por", length = 60) private String actualizadoPor;
 
+    /**
+     * Sprint 10: usuario (rol FAMILIA) con el que la familia entra a su
+     * panel. Vacio si la solicitud la registro el Equipo Tecnico.
+     */
+    @Column(name = "cuenta_usuario", length = 120) private String cuentaUsuario;
+
     // ---------------------- Derivados -------------------------------------
 
     public String getNombreCompleto() {
@@ -260,4 +266,7 @@ public class FamiliaSolicitante {
 
     public String getActualizadoPor() { return actualizadoPor; }
     public void setActualizadoPor(String v) { this.actualizadoPor = v; }
+
+    public String getCuentaUsuario() { return cuentaUsuario; }
+    public void setCuentaUsuario(String v) { this.cuentaUsuario = v; }
 }

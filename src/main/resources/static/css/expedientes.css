@@ -207,3 +207,45 @@ dl.datos dd.vacia { color: var(--muted); font-style: italic; }
 .busqueda-familias .tabla-envoltura { margin-top: 8px; }
 .etapa-juridica fieldset.resolucion .field.invalid input { border-color: #B3261E; }
 .busqueda-familias > .hint, #bloque-historial-juridico > .hint { margin: -6px 0 14px; color: var(--muted); font-size: .9375rem; }
+
+/* ===== Sprint 10 · HU-08.2 a HU-08.5 ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.filtros-busqueda { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px 14px; margin: 0 0 14px; background: #fbfcfe; min-width: 0; }
+.filtros-busqueda legend { font-weight: 700; padding: 0 6px; }
+.filtros-busqueda .hint { margin: 0 0 10px; color: var(--muted); font-size: .9375rem; }
+.filtros-fila { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.filtros-fila .check { align-items: center; }
+.orden-busqueda { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 700; }
+.orden-busqueda select { font: inherit; font-weight: 400; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; max-width: 100%; }
+.avisos-busqueda { margin: 8px 0 12px; padding: 10px 14px 10px 30px; background: #FFF6E5; border: 1px solid #F0D49A; border-radius: 8px; color: #6B4700; }
+.avisos-busqueda li { margin: 2px 0; }
+.tabla-coincidencias td { vertical-align: top; }
+.tabla-coincidencias .razones { margin: 0; padding-left: 18px; }
+.tabla-coincidencias .razones li { margin: 2px 0; overflow-wrap: anywhere; }
+.tabla-coincidencias .familia-nombre { font-weight: 700; display: block; }
+.tabla-coincidencias .familia-sub { font-size: .8125rem; color: var(--muted); }
+.btn-chico { padding: 6px 12px; font-size: .875rem; }
+.ficha-candidata { margin: 18px 0 8px; border: 2px solid #9CC7BA; border-radius: 10px; padding: 16px 18px; background: var(--ficha_gradient); }
+.ficha-candidata:focus { outline: 3px solid #1F6F54; outline-offset: 2px; }
+.ficha-candidata header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: center; }
+.ficha-candidata .eyebrow { margin: 0; width: 100%; color: #1F6F54; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.ficha-candidata h3 { margin: 0; font-family: var(--font-head); font-size: 1.35rem; }
+.ficha-cuerpo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 24px; margin: 14px 0 6px; }
+.ficha-cuerpo section h4 { margin: 0 0 6px; font-size: .95rem; color: var(--blue-dark); }
+.ficha-cuerpo dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+.ficha-cuerpo dt { color: var(--muted); }
+.ficha-cuerpo dd { margin: 0; overflow-wrap: anywhere; }
+.ficha-cuerpo p { margin: 0; overflow-wrap: anywhere; }
+.ficha-cuerpo .razones { margin: 0; padding-left: 18px; }
+.ficha-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.historial-busquedas { margin-top: 18px; }
+.historial-busquedas summary { cursor: pointer; font-weight: 700; color: var(--blue-dark); }
+.lista-busquedas { margin: 10px 0 0; padding-left: 22px; }
+.lista-busquedas li { margin: 0 0 10px; overflow-wrap: anywhere; }
+.lista-busquedas .firma { font-size: .8125rem; color: var(--muted); display: block; }
+@media print {
+  body * { visibility: hidden; }
+  .ficha-candidata, .ficha-candidata * { visibility: visible; }
+  .ficha-candidata { position: absolute; left: 0; top: 0; width: 100%; border: 0; background: #fff; }
+  .ficha-acciones, #btn-cerrar-ficha { display: none !important; }
+}
