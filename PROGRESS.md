@@ -55,7 +55,7 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
 |---|---|---|
 | Ensayo completo de la demo en las pantallas | Sin hacer | Equipo |
 | Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). Requieren Playwright | |
-| **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Falta: renombrar en SonarCloud la rama principal `master` → `main` y ver el primer análisis de `main` después de fusionar | Hernán |
+| **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Rama principal ya renombrada a `main` (*Project → Branches*). Falta ver el primer análisis de `main` después de fusionar | Hernán |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)

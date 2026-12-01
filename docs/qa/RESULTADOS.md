@@ -100,9 +100,8 @@ Primer análisis, el del PR #2: **Quality Gate aprobado**, con 0 bugs, 0 vulnera
 
 **Ojo para la presentación:** el análisis de un PR mide **solo el código que cambia ese PR**.
 Las métricas de todo el proyecto (bugs, vulnerabilidades y cobertura, que en JaCoCo es de ~85 %)
-aparecen con el primer análisis de `main`, que corre al fusionar. Antes de eso hay que
-renombrar en SonarCloud la rama principal, que viene como `master`, a `main`:
-*Administration → Branches and Pull Requests*.
+aparecen con el primer análisis de `main`, que corre al fusionar. La rama principal de
+SonarCloud venía como `master` y ya se renombró a `main` (*Project → Branches*).
 
 ## 6. Pendiente
 
