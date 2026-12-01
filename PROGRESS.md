@@ -55,7 +55,7 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
 |---|---|---|
 | Ensayo completo de la demo en las pantallas | Sin hacer | Equipo |
 | Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). Requieren Playwright | |
-| **SonarCloud** | Proyecto creado (org `senniaf-utp`, key `senniaf-utp_adopciones-senniaf`). Falta que Monserrate guarde `SONAR_TOKEN`, `SONAR_ORGANIZATION` y `SONAR_PROJECT_KEY` en GitHub (`docs/qa/SONARCLOUD.md`) | Hernán → Monserrate |
+| **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Falta: renombrar en SonarCloud la rama principal `master` → `main` y ver el primer análisis de `main` después de fusionar | Hernán |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)
@@ -71,7 +71,7 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
 | Presentación `Sprint10_SENNIAF.pptx` | En la computadora de Tiphany. Cambiar "base local" por "PostgreSQL 17 en Neon" | Tiphany |
 | Factura Sprint 10 | ₦23,868, acumulado ₦679,890 (cuadra con Sprints 7-9). Confirmar horas: 6, 6, 10, 9, 7 | Hernán |
 
-Si no se hacen E2E o SonarCloud, la presentación debe decirlo como no cumplido.
+Si no se hacen las pruebas E2E, la presentación debe decirlo como no cumplido.
 
 ## Riesgos conocidos (decirlos en la presentación)
 

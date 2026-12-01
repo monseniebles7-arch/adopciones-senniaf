@@ -90,11 +90,24 @@ aplicación, no la red ni Neon. Contra Neon cada petición suma la latencia hast
 
 `mvn -B clean verify`: **128 de 128 pruebas en verde** con el cambio de los formularios.
 
-## 5. Pendiente
+## 5. SonarCloud
+
+Activo desde el 2026-12-01: el paso del CI ya no se salta. Proyecto
+`senniaf-utp_adopciones-senniaf` (público): https://sonarcloud.io/project/overview?id=senniaf-utp_adopciones-senniaf
+
+Primer análisis, el del PR #2: **Quality Gate aprobado**, con 0 bugs, 0 vulnerabilidades,
+0 *code smells*, 0 *security hotspots* y 0 % de duplicación en el código nuevo.
+
+**Ojo para la presentación:** el análisis de un PR mide **solo el código que cambia ese PR**.
+Las métricas de todo el proyecto (bugs, vulnerabilidades y cobertura, que en JaCoCo es de ~85 %)
+aparecen con el primer análisis de `main`, que corre al fusionar. Antes de eso hay que
+renombrar en SonarCloud la rama principal, que viene como `master`, a `main`:
+*Administration → Branches and Pull Requests*.
+
+## 6. Pendiente
 
 - **E2E** (recorrer las pantallas en un navegador automático): no se hizo. Requiere instalar
   Playwright y sus navegadores, y escribir las pruebas de las cuatro pantallas de la demo. Queda
   para después del ensayo.
-- **SonarCloud**: proyecto creado (`senniaf-utp_adopciones-senniaf`). Falta que la dueña del
-  repo guarde el token y las variables (`docs/qa/SONARCLOUD.md`, paso 5).
+- **SonarCloud**: ver la sección 5.
 - **CSP y fuentes propias** (los dos medios de ZAP): después de la entrega.
