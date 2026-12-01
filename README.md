@@ -52,6 +52,8 @@ recorrido completo de 50 peticiones contra PostgreSQL 17 sin fallos.
 3. Arrancar. Hibernate crea las tablas la primera vez y `DataInitializer`
    crea los usuarios de prueba. Si falta un secreto, la consola lo dice y
    la aplicación no arranca: es a propósito.
+   Si el puerto 8080 está ocupado ("Port 8080 was already in use"),
+   agrega también `SERVER_PORT=8081` y entra a `http://localhost:8081`.
 4. Nunca subir estos valores a GitHub. `DOCUMENTOS_CLAVE` no se puede
    cambiar después sin perder los documentos ya cifrados.
 
@@ -66,8 +68,6 @@ La consola está cerrada por defecto. Para abrirla en tu computadora,
 agrega `H2_CONSOLE=true` en las variables de entorno de IntelliJ y entra
 a `http://localhost:8080/h2-console` con la URL
 `jdbc:h2:file:./data/adopcionesdb`, usuario `sa` y sin contraseña.
-
-## Sprint 9
 
 ## Sprint 9
 
