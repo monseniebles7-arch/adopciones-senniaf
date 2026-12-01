@@ -1,0 +1,72 @@
+# Progreso · SENNIAF
+
+Última actualización: 2026-12-01 (Hernán). Plan del proyecto: 10 sprints. **El Sprint 10 es el último.**
+
+## Dónde quedó todo
+
+- `main` en `5d04344` (Sprint 10), GitHub Actions en verde: 128 pruebas, cobertura 85 %.
+- Sprint 10 hecho en código: HU-08.2 a HU-08.5, registro y panel de familias (*Mi proceso*),
+  PostgreSQL por variables de entorno, secretos fuera del código y consola H2 cerrada.
+
+## Base de datos en la nube (Neon) · hecho el 2026-12-01
+
+- Proyecto **"Senniaf"** en Neon: PostgreSQL 17, región AWS US East 1 (N. Virginia), base
+  `neondb`, usuario `neondb_owner`, **conexión directa** (sin `-pooler`).
+- En IntelliJ hay dos configuraciones:
+  - **AdopcionesApplication**: base local H2 (`data/adopcionesdb`).
+  - **AdopcionesApplication (nube)**: Neon, con las 5 variables (`DB_URL`, `DB_USUARIO`,
+    `DB_CLAVE`, `JWT_SECRETO`, `DOCUMENTOS_CLAVE`).
+- Los valores se reparten por el chat privado del equipo, **nunca por GitHub**. Todos deben
+  tener **la misma** `DOCUMENTOS_CLAVE`.
+- Comprobado: arranca, crea tablas y usuarios, entran los 4 roles, consola H2 responde 401.
+- Neon "duerme" la base tras unos minutos sin uso: la primera petición tarda ~1 s más.
+
+### Puerto 8080 ocupado
+
+En la computadora de Hernán el 8080 lo ocupa el servicio de Windows **Apache Tomcat 9**
+(de otra materia). Solución: agregar `SERVER_PORT=8081` en las variables de entorno de la
+configuración y abrir `http://localhost:8081`.
+
+## Datos de la demo en Neon (todos ficticios)
+
+Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01.
+
+| Dato | Detalle |
+|---|---|
+| EXP-2026-0001 **Emilia Ruiz Demo** | 7 años, niña, 1 hermano. *Declarado adoptable* con resolución RES-0457-2026 y su PDF |
+| EXP-2026-0002 **Mateo Castro Demo** | 4 años, *En protección*: la búsqueda responde 409 |
+| FAM-2026-0001 Laura Rodríguez Demo | Idónea · 5-9 años, niña, acepta hermanos → coincide con Emilia |
+| FAM-2026-0002 Carlos González Demo | Idónea · 3-10, indistinto, acepta hermanos → coincide |
+| FAM-2026-0003 Ana Castillo Demo | Idónea · 4-8, **no acepta hermanos** → descartada |
+| FAM-2026-0004 Jorge Herrera Demo | Idónea · 6-10, **prefiere niño** → descartada |
+| FAM-2026-0005 Sofía Méndez Demo | Autorregistro desde el inicio, asignada a `tecnico1`. Acceso: `familia.demo@senniaf.test` / `FamiliaDemo2026` |
+
+- **No se ha hecho ninguna búsqueda** sobre Emilia: la primera queda para el ensayo o la demo.
+- El PDF de la resolución está cifrado en `data/documentos` **de la computadora de Hernán**,
+  no en Neon. Desde otra computadora se ve el expediente, pero el PDF no se descarga.
+  → La demo se hace desde la computadora de Hernán.
+
+Guion de la lámina 10: Familia (Sofía, *Mi proceso*) → Juez (historial jurídico de Emilia) →
+Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
+
+## Pendiente
+
+| Qué | Estado | Quién |
+|---|---|---|
+| Ensayo completo de la demo en las pantallas | Sin hacer | Equipo |
+| Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9) | |
+| **JMeter** básico | Sin hacer (prometido) | |
+| Escaneo **OWASP ZAP** | Sin hacer (prometido) | |
+| **SonarCloud** | El paso existe en el CI pero se salta: falta el secreto `SONAR_TOKEN` y las variables `SONAR_ORGANIZATION` y `SONAR_PROJECT_KEY` | Monserrate (admin del repo) |
+| Respaldo probado de la base | Sin hacer (prometido en la lámina 16 del Sprint 9) | |
+| Presentación `Sprint10_SENNIAF.pptx` | En la computadora de Tiphany. Cambiar "base local" por "PostgreSQL 17 en Neon" | Tiphany |
+| Factura Sprint 10 | ₦23,868, acumulado ₦679,890 (cuadra con Sprints 7-9). Confirmar horas: 6, 6, 10, 9, 7 | Hernán |
+
+Si no se hacen E2E, JMeter, ZAP o SonarCloud, la presentación debe decirlo como no cumplido.
+
+## Riesgos conocidos (decirlos en la presentación)
+
+- Los documentos cifrados quedan en la carpeta del servidor que corre la app, no en la base.
+- No hay URL pública: la app corre en una laptop; la nube es solo la base.
+- Los usuarios de prueba (`admin` / `Admin123!`, etc.) tienen contraseñas publicadas en GitHub.
+- El límite de envíos del registro público vive en la memoria de cada instancia.
