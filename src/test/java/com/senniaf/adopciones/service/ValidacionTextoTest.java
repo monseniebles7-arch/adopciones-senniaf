@@ -22,7 +22,7 @@ class ValidacionTextoTest {
     private static final String CORREO_ORIGINAL = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$";
 
     private static boolean claveOriginal(String clave) {
-        return clave.matches(".*[A-Za-zÁÉÍÓÚáéíóúÑñ].*") && clave.matches(".*\\d.*");
+        return clave.matches(".*[A-Za-zÁÉÍÓÚáéíóúÑñ].*") && clave.matches(".*\\d.*"); // NOSONAR
     }
 
     /** Caracteres que importan a las dos validaciones, más algunos comunes. */
@@ -44,12 +44,12 @@ class ValidacionTextoTest {
         for (String bueno : new String[]{"familia.demo@senniaf.test", "a@b.cd", "a@b.c.d", "x@y.co.pa",
                 "a.b@c.de", "a@b.cd.e", "a@.b.cd", "a@b..cd"}) {
             assertTrue(ValidacionTexto.esCorreo(bueno), bueno);
-            assertTrue(bueno.matches(CORREO_ORIGINAL), bueno);
+            assertTrue(bueno.matches(CORREO_ORIGINAL), bueno); // NOSONAR expresion original a proposito
         }
         for (String malo : new String[]{"", "@b.cd", "a@", "a@b", "a@b.c", "a@.cd", "a@@b.cd", "a@b@c.de",
                 "a b@c.de", "a@b.c d", "a@b.cd\n", "ab.cd", "a@bcd."}) {
             assertFalse(ValidacionTexto.esCorreo(malo), malo);
-            assertFalse(malo.matches(CORREO_ORIGINAL), malo);
+            assertFalse(malo.matches(CORREO_ORIGINAL), malo); // NOSONAR expresion original a proposito
         }
         assertFalse(ValidacionTexto.esCorreo(null));
     }
@@ -60,7 +60,7 @@ class ValidacionTextoTest {
         Random r = new Random(20261201);
         for (int i = 0; i < 200_000; i++) {
             String s = aleatorio(r, 12);
-            assertEquals(s.matches(CORREO_ORIGINAL), ValidacionTexto.esCorreo(s), () -> "Distinto con: " + visible(s));
+            assertEquals(s.matches(CORREO_ORIGINAL), ValidacionTexto.esCorreo(s), () -> "Distinto con: " + visible(s)); // NOSONAR expresion original a proposito
         }
     }
 

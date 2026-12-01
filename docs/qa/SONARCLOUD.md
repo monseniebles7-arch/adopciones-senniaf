@@ -59,3 +59,18 @@ variables → Actions**:
 Si el paso falla con *"You are running CI analysis while Automatic Analysis is enabled"*,
 falta apagar Automatic Analysis (paso 3). Si falla con *"Not authorized"*, el token es de otra
 organización o ya venció.
+
+## 7. Hallazgos que se marcan como seguros
+
+Cuatro hallazgos del primer análisis de `main` (de 3 reglas) no son problemas reales. Se marcan a mano en
+SonarCloud: **Issues** → abrir el hallazgo → cambiar el estado → comentario con la razón.
+Lo hace el dueño del proyecto (Hernán).
+
+| Regla | Dónde | Estado | Comentario |
+|---|---|---|---|
+| java:S4502 CSRF desactivado | `SecurityConfig.java` | **Accept** (o *Won't fix*) | La API se autentica con JWT en la cabecera Authorization, sin cookies de sesión: CSRF no aplica. |
+| java:S2077 SQL dinámico (2) | `EsquemaEventos.java` | **Accept** | Los nombres de tablas y columnas salen del catálogo de la base, no de un usuario. |
+| java:S8786 expresión regular | `HistorialJuridicoService.java` | **Accept** | Solo lee texto que escribe el propio sistema (Sprint 8), no lo que envía un usuario. |
+
+Los demás hallazgos (2 bugs, 4 expresiones regulares y la transacción) se corrigieron en el
+código en el PR #3.
