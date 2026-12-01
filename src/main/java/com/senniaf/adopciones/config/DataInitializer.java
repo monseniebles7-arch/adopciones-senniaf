@@ -40,9 +40,8 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void crearSiNoExiste(String username, String passwordSinHashear, Rol rol, String nombreCompleto) {
-        usuarioRepository.findByUsername(username).orElseGet(() -> {
-            Usuario usuario = new Usuario(username, passwordEncoder.encode(passwordSinHashear), rol, nombreCompleto);
-            return usuarioRepository.save(usuario);
-        });
+        if (usuarioRepository.findByUsername(username).isEmpty()) {
+            usuarioRepository.save(new Usuario(username, passwordEncoder.encode(passwordSinHashear), rol, nombreCompleto));
+        }
     }
 }

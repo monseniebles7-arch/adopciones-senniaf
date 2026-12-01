@@ -103,6 +103,19 @@ Las métricas de todo el proyecto (bugs, vulnerabilidades y cobertura, que en Ja
 aparecen con el primer análisis de `main`, que corre al fusionar. La rama principal de
 SonarCloud venía como `master` y ya se renombró a `main` (*Project → Branches*).
 
+**Primer análisis de `main` (2026-12-01):** 5,501 líneas, cobertura de líneas 85.1 %,
+duplicación 2.6 %, mantenibilidad A. Encontró 2 bugs, 3 vulnerabilidades y 5 *code smells*,
+con confiabilidad E y seguridad D. El PR #3 corrige lo real:
+
+- la transacción de `FamiliaService.cambiarEstado`, para que el estado y su evento del historial se
+  guarden juntos;
+- `DataInitializer`;
+- las expresiones regulares del registro público, ahora validadas en `ValidacionTexto`. Una prueba
+  la compara con las expresiones originales en 400.000 casos.
+
+Lo demás se marca como seguro en SonarCloud: CSRF, SQL dinámico y el texto interno del historial
+(ver `docs/qa/SONARCLOUD.md`, sección 7).
+
 ## 6. Pendiente
 
 - **E2E** (recorrer las pantallas en un navegador automático): no se hizo. Requiere instalar

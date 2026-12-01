@@ -43,7 +43,6 @@ public class CuentaFamiliaService {
 
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-    private static final String CORREO = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$";
 
     private final FamiliaService familiaService;
     private final FamiliaRepository familias;
@@ -76,10 +75,9 @@ public class CuentaFamiliaService {
     public List<String> validarCuenta(Map<String, Object> datos) {
         List<String> malos = new ArrayList<>();
         String correo = texto(datos.get("correo"));
-        if (correo.isEmpty() || !correo.matches(CORREO) || correo.length() > 120) malos.add("correo");
+        if (correo.isEmpty() || correo.length() > 120 || !ValidacionTexto.esCorreo(correo)) malos.add("correo");
         String clave = texto(datos.get("clave"));
-        if (clave.length() < 8 || clave.length() > 72
-                || !clave.matches(".*[A-Za-zÁÉÍÓÚáéíóúÑñ].*") || !clave.matches(".*\\d.*")) {
+        if (clave.length() < 8 || clave.length() > 72 || !ValidacionTexto.tieneLetraYDigito(clave)) {
             malos.add("clave");
         }
         if (!clave.equals(texto(datos.get("clave_confirmacion")))) malos.add("clave_confirmacion");

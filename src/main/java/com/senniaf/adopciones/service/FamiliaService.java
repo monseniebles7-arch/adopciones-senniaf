@@ -260,6 +260,8 @@ public class FamiliaService {
         return null;
     }
 
+    /** El cambio de estado y su evento del historial se guardan juntos: o los dos o ninguno. */
+    @Transactional
     public FamiliaSolicitante cambiarEstado(FamiliaSolicitante f, EstadoFamilia nuevo, Usuario usuario) {
         EstadoFamilia anterior = f.getEstado();
         if (anterior == nuevo) {
@@ -359,7 +361,7 @@ public class FamiliaService {
         }
 
         String correo = texto(datos.get("correo"));
-        if (!correo.isEmpty() && !correo.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$")) {
+        if (!correo.isEmpty() && !ValidacionTexto.esCorreo(correo)) {
             malos.add("correo");
         }
 
