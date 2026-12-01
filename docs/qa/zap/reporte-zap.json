@@ -1,0 +1,913 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Tue, 1 Dec 2026 02:10:18",
+	"created": "2026-12-01T07:10:18.970521700Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://localhost:8099",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "53"
+		},
+		{
+			"level": "Low",
+			"reason": "Warning",
+			"site": "",
+			"key": "insight.log.warn",
+			"description": "ZAP warnings logged - see the zap.log file for details",
+			"statistic": "5"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "84"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "37"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "35"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.endpoint.ctype.text/javascript",
+			"description": "Percentage of endpoints with content type text/javascript",
+			"statistic": "14"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "98"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8099",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "56"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://fonts.googleapis.com",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://fonts.googleapis.com",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://fonts.gstatic.com",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "https://fonts.gstatic.com",
+			"key": "insight.response.slow",
+			"description": "Percentage of slow responses",
+			"statistic": "46"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://localhost:8099",
+			"@host": "localhost",
+			"@port": "8099",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "10",
+							"uri": "http://localhost:8099/bienvenida.html",
+							"nodeName": "http:\/\/localhost:8099\/bienvenida.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://localhost:8099/familia_registro.html",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://localhost:8099/index.html",
+							"nodeName": "http:\/\/localhost:8099\/index.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://localhost:8099/login.html",
+							"nodeName": "http:\/\/localhost:8099\/login.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"systemic": true,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "6"
+				},
+				{
+					"pluginid": "90003",
+					"alertRef": "90003",
+					"alert": "Sub Resource Integrity Attribute Missing",
+					"name": "Sub Resource Integrity Attribute Missing",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>The integrity attribute is missing on a script or link tag served by an external server. The integrity tag prevents an attacker who have gained access to this server from injecting a malicious content.</p>",
+					"instances":[ 
+						{
+							"id": "7",
+							"uri": "http://localhost:8099/",
+							"nodeName": "http:\/\/localhost:8099\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap\" rel=\"stylesheet\">",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://localhost:8099/familia_registro.html",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap\" rel=\"stylesheet\">",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://localhost:8099/index.html",
+							"nodeName": "http:\/\/localhost:8099\/index.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap\" rel=\"stylesheet\">",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://localhost:8099/login.html",
+							"nodeName": "http:\/\/localhost:8099\/login.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap\" rel=\"stylesheet\">",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://localhost:8099/mi_proceso.html",
+							"nodeName": "http:\/\/localhost:8099\/mi_proceso.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap\" rel=\"stylesheet\">",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Provide a valid integrity attribute to the tag.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</p>",
+					"cweid": "345",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "70",
+							"uri": "http://localhost:8099/login.html?password=ZAP&username=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/login.html (password,username)",
+							"method": "GET",
+							"param": "username",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=http://localhost:8099/login.html"
+						},
+						{
+							"id": "45",
+							"uri": "http://localhost:8099/api/auth/login",
+							"nodeName": "http:\/\/localhost:8099\/api\/auth\/login ()({username,password})",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=username\nuserValue=tecnico1\npasswordParam=password"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=username</p><p>userValue=ZAP</p><p>passwordParam=password</p><p>referer=http://localhost:8099/login.html</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "91"
+				},
+				{
+					"pluginid": "10024",
+					"alertRef": "10024",
+					"alert": "Information Disclosure - Sensitive Information in URL",
+					"name": "Information Disclosure - Sensitive Information in URL",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The request appeared to contain sensitive information leaked in the URL. This can violate PCI and most organizational compliance policies. You can configure the list of strings for this check to add or remove values specific to your environment.</p>",
+					"instances":[ 
+						{
+							"id": "77",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "correo",
+							"attack": "",
+							"evidence": "foo-bar@example.com",
+							"otherinfo": "The URL contains email address(es)."
+						},
+						{
+							"id": "76",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "correo",
+							"attack": "",
+							"evidence": "foo-bar@example.com",
+							"otherinfo": "The URL contains email address(es)."
+						},
+						{
+							"id": "56",
+							"uri": "http://localhost:8099/login.html?password=ZAP&username=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/login.html (password,username)",
+							"method": "GET",
+							"param": "password",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: pass\npassword"
+						},
+						{
+							"id": "62",
+							"uri": "http://localhost:8099/login.html?password=ZAP&username=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/login.html (password,username)",
+							"method": "GET",
+							"param": "username",
+							"attack": "",
+							"evidence": "username",
+							"otherinfo": "The URL contains potentially sensitive information. The following string was found via the pattern: user\nusername"
+						}
+					],
+					"count": "4",
+					"systemic": false,
+					"solution": "<p>Do not pass sensitive information in URIs.</p>",
+					"otherinfo": "<p>The URL contains email address(es).</p>",
+					"reference": "",
+					"cweid": "598",
+					"wascid": "13",
+					"sourceid": "105"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "12",
+							"uri": "http://localhost:8099/bienvenida.html",
+							"nodeName": "http:\/\/localhost:8099\/bienvenida.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "sistema. Hasta aqu\u00ED todo giraba en\r\n        ",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"<!-- HU-05: el otro lado del sistema. Hasta aqu\u00ED todo giraba en\r\n         torno al menor; esta es la primera pantalla sobre quie\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "171",
+							"uri": "http://localhost:8099/js/familia-registro.js",
+							"nodeName": "http:\/\/localhost:8099\/js\/familia-registro.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "o se valida como un todo: el error va en el ",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"/** El rango se valida como un todo: el error va en el campo de la derecha. */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "170",
+							"uri": "http://localhost:8099/js/familias.js",
+							"nodeName": "http:\/\/localhost:8099\/js\/familias.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "y paginaci\u00F3n.\r\n\r\n   Todo el DOM se arma con ",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"/* =====================================================================\r\n   SENNIAF \u00B7 familias.js  (HU-05)\r\n   Listado de famil\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "167",
+							"uri": "http://localhost:8099/js/lista-espera.js",
+							"nodeName": "http:\/\/localhost:8099\/js\/lista-espera.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "as distintas.\r\n\r\n   Todo con textContent: lo",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"/* =====================================================================\r\n   SENNIAF \u00B7 lista-espera.js  (Sprint 7 \u00B7 HU-06.3)\r\n  \", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "168",
+							"uri": "http://localhost:8099/js/panama.js",
+							"nodeName": "http:\/\/localhost:8099\/js\/panama.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "/** Vac\u00EDa un <select> y le pone su opci\u00F3",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected 4 times, the first in likely comment: \"/** Vac\u00EDa un <select> y le pone su opci\u00F3n inicial. */\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "169",
+							"uri": "http://localhost:8099/js/sesion.js",
+							"nodeName": "http:\/\/localhost:8099\/js\/sesion.js",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": " al cerrarla.\r\n\r\n   Todo lo de aqu\u00ED es comod",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"/* =====================================================================\r\n   SENNIAF \u00B7 sesion.js\r\n   Reemplaza lo que antes hac\u00ED\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "32",
+							"uri": "http://localhost:8099/registro_menor.html",
+							"nodeName": "http:\/\/localhost:8099\/registro_menor.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "VOLVER A\r\n  VALIDAR todo en el servidor (est",
+							"otherinfo": "The following pattern was used: \\bTODO\\b and was detected in likely comment: \"<!--\r\n  =====================================================================\r\n  SENNIAF \u00B7 HU-02 \u00B7 Registro del expediente digit\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "7",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bTODO\\b and was detected in likely comment: \"<!-- HU-05: el otro lado del sistema. Hasta aqu\u00ED todo giraba en</p><p>         torno al menor; esta es la primera pantalla sobre quie\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "6"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "13",
+							"uri": "http://localhost:8099/bienvenida.html",
+							"nodeName": "http:\/\/localhost:8099\/bienvenida.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"#\" id=\"btn-salir\" style=\"color:inherit\">Cerrar sesi\u00F3n</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "20",
+							"uri": "http://localhost:8099/expediente_detalle.html",
+							"nodeName": "http:\/\/localhost:8099\/expediente_detalle.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"#\" id=\"btn-salir\" style=\"color:inherit\">Cerrar sesi\u00F3n</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "18",
+							"uri": "http://localhost:8099/expedientes.html",
+							"nodeName": "http:\/\/localhost:8099\/expedientes.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"#\" id=\"btn-salir\" style=\"color:inherit\">Cerrar sesi\u00F3n</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "4",
+							"uri": "http://localhost:8099/familia_registro.html",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"#\" id=\"btn-salir\" style=\"color:inherit\">Cerrar sesi\u00F3n</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "11",
+							"uri": "http://localhost:8099/mi_proceso.html",
+							"nodeName": "http:\/\/localhost:8099\/mi_proceso.html",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a href=\"#\" id=\"btn-salir\" style=\"color:inherit\">Cerrar sesi\u00F3n</a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "6"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "43",
+							"uri": "http://localhost:8099/api/solicitudes/familias/token",
+							"nodeName": "http:\/\/localhost:8099\/api\/solicitudes\/familias\/token",
+							"method": "GET",
+							"param": "token",
+							"attack": "",
+							"evidence": "token",
+							"otherinfo": "json:token"
+						},
+						{
+							"id": "46",
+							"uri": "http://localhost:8099/api/auth/login",
+							"nodeName": "http:\/\/localhost:8099\/api\/auth\/login ()({username,password})",
+							"method": "POST",
+							"param": "token",
+							"attack": "",
+							"evidence": "token",
+							"otherinfo": "json:token"
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>json:token</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "10104",
+					"alertRef": "10104",
+					"alert": "User Agent Fuzzer",
+					"name": "User Agent Fuzzer",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>Check for differences in response based on fuzzed User Agent (eg. mobile sites, access as a Search Engine Crawler). Compares the response statuscode and the hashcode of the response body with the original response.</p>",
+					"instances":[ 
+						{
+							"id": "175",
+							"uri": "http://localhost:8099/api/admin",
+							"nodeName": "http:\/\/localhost:8099\/api\/admin",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "174",
+							"uri": "http://localhost:8099/api/admin",
+							"nodeName": "http:\/\/localhost:8099\/api\/admin",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "176",
+							"uri": "http://localhost:8099/api/admin/auditoria",
+							"nodeName": "http:\/\/localhost:8099\/api\/admin\/auditoria",
+							"method": "GET",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "173",
+							"uri": "http://localhost:8099/api/auth/login",
+							"nodeName": "http:\/\/localhost:8099\/api\/auth\/login ()({username,password})",
+							"method": "POST",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "172",
+							"uri": "http://localhost:8099/api/auth/login",
+							"nodeName": "http:\/\/localhost:8099\/api\/auth\/login ()({username,password})",
+							"method": "POST",
+							"param": "Header User-Agent",
+							"attack": "Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/</p>",
+					"cweid": "0",
+					"wascid": "0",
+					"sourceid": "9976"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "121",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "acepta_hermanos",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nacepta_hermanos=si\n\nThe user-controlled value was:\nsi"
+						},
+						{
+							"id": "124",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "acepta_necesidades",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nacepta_necesidades=si\n\nThe user-controlled value was:\nsi"
+						},
+						{
+							"id": "130",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "estado_civil",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nestado_civil=soltero\n\nThe user-controlled value was:\nsoltero"
+						},
+						{
+							"id": "148",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "fuente_ingreso",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nfuente_ingreso=empleo_formal\n\nThe user-controlled value was:\nempleo_formal"
+						},
+						{
+							"id": "146",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "ingreso_rango",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ningreso_rango=hasta_800\n\nThe user-controlled value was:\nhasta_800"
+						},
+						{
+							"id": "150",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "modalidad_solicitada",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nmodalidad_solicitada=adopcion\n\nThe user-controlled value was:\nadopcion"
+						},
+						{
+							"id": "113",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "segundo_tipo_documento",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nsegundo_tipo_documento=cedula\n\nThe user-controlled value was:\ncedula"
+						},
+						{
+							"id": "152",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "sexo_preferencia",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nsexo_preferencia=indistinto\n\nThe user-controlled value was:\nindistinto"
+						},
+						{
+							"id": "87",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tiene_hijos",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [meta] tag [content] attribute\n\nThe user input found was:\ntiene_hijos=no\n\nThe user-controlled value was:\nnoindex, nofollow"
+						},
+						{
+							"id": "89",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tiene_segundo",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [meta] tag [content] attribute\n\nThe user input found was:\ntiene_segundo=no\n\nThe user-controlled value was:\nnoindex, nofollow"
+						},
+						{
+							"id": "116",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tipo_documento",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ntipo_documento=cedula\n\nThe user-controlled value was:\ncedula"
+						},
+						{
+							"id": "133",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,publico,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tipo_vivienda",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ntipo_vivienda=propia\n\nThe user-controlled value was:\npropia"
+						},
+						{
+							"id": "117",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "acepta_hermanos",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nacepta_hermanos=si\n\nThe user-controlled value was:\nsi"
+						},
+						{
+							"id": "119",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "acepta_necesidades",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nacepta_necesidades=si\n\nThe user-controlled value was:\nsi"
+						},
+						{
+							"id": "125",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "estado_civil",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nestado_civil=soltero\n\nThe user-controlled value was:\nsoltero"
+						},
+						{
+							"id": "142",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "fuente_ingreso",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nfuente_ingreso=empleo_formal\n\nThe user-controlled value was:\nempleo_formal"
+						},
+						{
+							"id": "139",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "ingreso_rango",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ningreso_rango=hasta_800\n\nThe user-controlled value was:\nhasta_800"
+						},
+						{
+							"id": "145",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "modalidad_solicitada",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nmodalidad_solicitada=adopcion\n\nThe user-controlled value was:\nadopcion"
+						},
+						{
+							"id": "107",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "segundo_tipo_documento",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nsegundo_tipo_documento=cedula\n\nThe user-controlled value was:\ncedula"
+						},
+						{
+							"id": "147",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "sexo_preferencia",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nsexo_preferencia=indistinto\n\nThe user-controlled value was:\nindistinto"
+						},
+						{
+							"id": "83",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tiene_hijos",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [meta] tag [content] attribute\n\nThe user input found was:\ntiene_hijos=no\n\nThe user-controlled value was:\nnoindex, nofollow"
+						},
+						{
+							"id": "84",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tiene_segundo",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [meta] tag [content] attribute\n\nThe user input found was:\ntiene_segundo=no\n\nThe user-controlled value was:\nnoindex, nofollow"
+						},
+						{
+							"id": "110",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tipo_documento",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ntipo_documento=cedula\n\nThe user-controlled value was:\ncedula"
+						},
+						{
+							"id": "127",
+							"uri": "http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familia_registro.html (acepta_hermanos,acepta_necesidades,anios_convivencia,apellidos,clave,clave_confirmacion,corregimiento_residencia,correo,declaracion_requisitos,declaracion_trazabilidad,declaracion_veracidad,detalle_aceptacion,direccion,distrito_residencia,edad_maxima,edad_minima,estado_civil,fecha_nacimiento,fuente_ingreso,habitaciones,hijos_cantidad,ingreso_rango,modalidad_solicitada,motivacion,nombres,numero_documento,ocupacion,personas_hogar,provincia_residencia,segundo_apellidos,segundo_fecha_nacimiento,segundo_nombres,segundo_numero_documento,segundo_ocupacion,segundo_tipo_documento,sexo_preferencia,telefono,tiene_hijos,tiene_segundo,tipo_documento,tipo_vivienda,website)",
+							"method": "GET",
+							"param": "tipo_vivienda",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ntipo_vivienda=propia\n\nThe user-controlled value was:\npropia"
+						},
+						{
+							"id": "73",
+							"uri": "http://localhost:8099/familias.html?estado=REGISTRADA&mias=on&modalidad=adopcion&q=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familias.html (estado,mias,modalidad,q)",
+							"method": "GET",
+							"param": "estado",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familias.html?estado=REGISTRADA&mias=on&modalidad=adopcion&q=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nestado=REGISTRADA\n\nThe user-controlled value was:\nregistrada"
+						},
+						{
+							"id": "74",
+							"uri": "http://localhost:8099/familias.html?estado=REGISTRADA&mias=on&modalidad=adopcion&q=ZAP",
+							"nodeName": "http:\/\/localhost:8099\/familias.html (estado,mias,modalidad,q)",
+							"method": "GET",
+							"param": "modalidad",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://localhost:8099/familias.html?estado=REGISTRADA&mias=on&modalidad=adopcion&q=ZAP\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\nmodalidad=adopcion\n\nThe user-controlled value was:\nadopcion"
+						}
+					],
+					"count": "26",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://localhost:8099/familia_registro.html?acepta_hermanos=si&acepta_necesidades=si&anios_convivencia=0&apellidos=ZAP&clave=ZAP&clave_confirmacion=ZAP&corregimiento_residencia=ZAP&correo=foo-bar%40example.com&declaracion_requisitos=1&declaracion_trazabilidad=1&declaracion_veracidad=1&detalle_aceptacion&direccion&distrito_residencia&edad_maxima=0&edad_minima=0&estado_civil=soltero&fecha_nacimiento=2026-12-01&fuente_ingreso=empleo_formal&habitaciones=1&hijos_cantidad=1&ingreso_rango=hasta_800&modalidad_solicitada=adopcion&motivacion&nombres=ZAP&numero_documento=ZAP&ocupacion=ZAP&personas_hogar=1&provincia_residencia&publico=1&segundo_apellidos=ZAP&segundo_fecha_nacimiento=2026-12-01&segundo_nombres=ZAP&segundo_numero_documento=ZAP&segundo_ocupacion=ZAP&segundo_tipo_documento=cedula&sexo_preferencia=indistinto&telefono=ZAP&tiene_hijos=no&tiene_segundo=no&tipo_documento=cedula&tipo_vivienda=propia&website=ZAP</p><p></p><p>appears to include user input in:</p><p>a(n) [option] tag [value] attribute</p><p></p><p>The user input found was:</p><p>acepta_hermanos=si</p><p></p><p>The user-controlled value was:</p><p>si</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "105"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

@@ -35,12 +35,12 @@ familia_json(){ # nombres apellidos documento min max sexo hermanos ocupacion di
 idonea(){ local r n; r=$(req POST /api/tecnico/familias "$TEC" "$(familia_json "$@")}"); n=$(echo "$r" | campo numeroSolicitud)
   echo "Familia $1 $2 -> ${n:-ERROR $(echo "$r" | head -c 300)}"; [ -z "$n" ] && return
   req PATCH "/api/tecnico/familias/$n/estado" "$TEC" '{"estado":"EN_EVALUACION"}' >/dev/null
-  req POST "/api/tecnico/familias/$n/dictamen" "$TEC" '{"resultado":"IDONEA","observacion":"Evaluación psicosocial y socioeconómica completa del hogar. Datos ficticios de demostración."}' | tail -1 | sed 's/^/  dictamen idonea: HTTP /'; }
+  req POST "/api/tecnico/familias/$n/dictamen" "$TEC" '{"resultado":"IDONEA","observacion":"Evaluación psicosocial y socioeconómica completa del hogar. Datos ficticios de demostración."}' | tail -1 | sed 's/^/  dictamen idonea: HTTP /'; echo; }
 
 # 1) Emilia: 7 anos, con un hermano, llega a Declarado adoptable con resolucion
 r=$(menor Emilia "Ruiz Demo" F 2019-03-14 8-900-1001 si 1 2025-08-04); EMILIA=$(echo "$r" | campo numeroExpediente)
 echo "Emilia -> ${EMILIA:-ERROR $(echo "$r" | head -c 300)}"; [ -z "$EMILIA" ] && exit 1
-req PATCH "/api/juez/expedientes/$EMILIA/estado-juridico" "$JUEZ" '{"etapa":"EN_PROCESO_JUDICIAL","observacion":"Audiencia ante el Juzgado de Niñez y Adolescencia. Caso ficticio de demostración."}' | tail -1 | sed 's/^/  en proceso judicial: HTTP /'
+req PATCH "/api/juez/expedientes/$EMILIA/estado-juridico" "$JUEZ" '{"etapa":"EN_PROCESO_JUDICIAL","observacion":"Audiencia ante el Juzgado de Niñez y Adolescencia. Caso ficticio de demostración."}' | tail -1 | sed 's/^/  en proceso judicial: HTTP /'; echo
 (cd "$D" && curl -s -o /dev/null -w '  declarado adoptable: HTTP %{http_code}\n' -X POST "$B/api/juez/expedientes/$EMILIA/declaracion-adoptabilidad" \
   -H "Authorization: Bearer $JUEZ" -F "archivo=@resolucion.pdf;type=application/pdf" -F "observacion=<obs.txt" \
   -F "resolucion_numero=RES-0457-2026" -F "resolucion_fecha=2026-11-24" -F "resolucion_juzgado=<juzgado.txt")
