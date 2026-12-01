@@ -58,7 +58,7 @@
 
     <!-- Sin csrf_token: la API es stateless y no usa cookies de sesión,
          así que el ataque que CSRF previene no aplica. -->
-    <form id="form-login" autocomplete="off" novalidate>
+    <form id="form-login" method="post" autocomplete="off" novalidate>
 
       <div class="field">
         <label for="username">Usuario o correo <span class="req" aria-hidden="true">*</span></label>

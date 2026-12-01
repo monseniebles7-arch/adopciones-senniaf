@@ -52,7 +52,7 @@ jobs:
 
       # Sprint 6: analisis estatico en SonarCloud. Se activa solo cuando el
       # repositorio tiene el secreto SONAR_TOKEN y las variables
-      # SONAR_ORGANIZATION y SONAR_PROJECT_KEY (ver INSTRUCCIONES.md).
+      # SONAR_ORGANIZATION y SONAR_PROJECT_KEY (ver docs/qa/SONARCLOUD.md).
       - name: Analisis estatico (SonarCloud)
         if: ${{ env.SONAR_TOKEN != '' }}
         run: >

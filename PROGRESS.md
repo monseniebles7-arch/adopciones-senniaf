@@ -4,7 +4,7 @@
 
 ## Dónde quedó todo
 
-- `main` en `5d04344` (Sprint 10), GitHub Actions en verde: 128 pruebas, cobertura 85 %.
+- Sprint 10 en `main` (commit `5d04344`), GitHub Actions en verde: 128 pruebas, cobertura 85 %.
 - Sprint 10 hecho en código: HU-08.2 a HU-08.5, registro y panel de familias (*Mi proceso*),
   PostgreSQL por variables de entorno, secretos fuera del código y consola H2 cerrada.
 
@@ -54,15 +54,24 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
 | Qué | Estado | Quién |
 |---|---|---|
 | Ensayo completo de la demo en las pantallas | Sin hacer | Equipo |
-| Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9) | |
-| **JMeter** básico | Sin hacer (prometido) | |
-| Escaneo **OWASP ZAP** | Sin hacer (prometido) | |
-| **SonarCloud** | El paso existe en el CI pero se salta: falta el secreto `SONAR_TOKEN` y las variables `SONAR_ORGANIZATION` y `SONAR_PROJECT_KEY` | Monserrate (admin del repo) |
-| Respaldo probado de la base | Sin hacer (prometido en la lámina 16 del Sprint 9) | |
+| Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). Requieren Playwright | |
+| **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Rama principal ya renombrada a `main` (*Project → Branches*). Falta ver el primer análisis de `main` después de fusionar | Hernán |
+| CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
+
+### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)
+
+- **Respaldo probado de Neon:** `scripts/respaldo/`. 11 de 11 tablas y 39 de 39 filas
+  restauradas iguales. Los respaldos quedan en `data/respaldos/` (no se suben).
+- **OWASP ZAP 2.17.1:** `scripts/qa/zap.sh`. 0 altos, 2 medios (CSP y SRI), 0 bajos, escaneo
+  activo completo. Por el escaneo se agregó `method="post"` a los formularios con contraseña.
+- **JMeter 5.6.3:** `scripts/qa/jmeter.sh`. 20 usuarios × 25 vueltas = 2,500 peticiones,
+  0 errores, 212 req/s, p95 83 ms.
+- ZAP y JMeter están en `~/tools` de la computadora de Hernán (descargas oficiales,
+  verificadas con su checksum).
 | Presentación `Sprint10_SENNIAF.pptx` | En la computadora de Tiphany. Cambiar "base local" por "PostgreSQL 17 en Neon" | Tiphany |
 | Factura Sprint 10 | ₦23,868, acumulado ₦679,890 (cuadra con Sprints 7-9). Confirmar horas: 6, 6, 10, 9, 7 | Hernán |
 
-Si no se hacen E2E, JMeter, ZAP o SonarCloud, la presentación debe decirlo como no cumplido.
+Si no se hacen las pruebas E2E, la presentación debe decirlo como no cumplido.
 
 ## Riesgos conocidos (decirlos en la presentación)
 
