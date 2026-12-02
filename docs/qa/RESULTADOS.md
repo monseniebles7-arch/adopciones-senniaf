@@ -116,10 +116,14 @@ con confiabilidad E y seguridad D. El PR #3 corrige lo real:
 Lo demás se marca como seguro en SonarCloud: CSRF, SQL dinámico y el texto interno del historial
 (ver `docs/qa/SONARCLOUD.md`, sección 7).
 
+**Resultado final en `main` (2026-12-01):** confiabilidad **A**, seguridad **A**, mantenibilidad
+**A**; 0 bugs, 0 vulnerabilidades, 0 *code smells*, 0 *security hotspots*; cobertura de líneas
+**85.4 %** y duplicación 2.6 %. Los 4 hallazgos que no eran problemas quedaron como *Accept*
+con su razón.
+
 ## 6. Pendiente
 
 - **E2E** (recorrer las pantallas en un navegador automático): no se hizo. Requiere instalar
   Playwright y sus navegadores, y escribir las pruebas de las cuatro pantallas de la demo. Queda
   para después del ensayo.
-- **SonarCloud**: ver la sección 5.
 - **CSP y fuentes propias** (los dos medios de ZAP): después de la entrega.

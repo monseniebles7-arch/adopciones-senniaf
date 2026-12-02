@@ -63,7 +63,6 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
 |---|---|---|
 | Ensayo de la demo en las pantallas | Hecho el 2026-12-01 contra Neon: Familia, Juez (historial y PDF), Técnico (búsqueda: Laura y Carlos; Ana y Jorge descartadas; ficha de Laura) y Admin (auditoría). Falta que lo ensaye el equipo con su guion | Equipo |
 | Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). Requieren Playwright | |
-| **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Analiza `main`. Hallazgos reales corregidos (PR #3). Falta marcar 4 hallazgos como *Accept* en SonarCloud (`docs/qa/SONARCLOUD.md`, sección 7) | Hernán |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)
@@ -74,6 +73,10 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
   activo completo. Por el escaneo se agregó `method="post"` a los formularios con contraseña.
 - **JMeter 5.6.3:** `scripts/qa/jmeter.sh`. 20 usuarios × 25 vueltas = 2,500 peticiones,
   0 errores, 212 req/s, p95 83 ms.
+- **SonarCloud (`main`, 2026-12-01):** confiabilidad, seguridad y mantenibilidad **A**; 0 bugs,
+  0 vulnerabilidades, 0 *code smells*, 0 *security hotspots*, cobertura de líneas 85.4 %. Se
+  corrigieron los hallazgos reales (PR #3) y se marcaron 4 como *Accept* con su razón
+  (`docs/qa/SONARCLOUD.md`, sección 7).
 - ZAP y JMeter están en `~/tools` de la computadora de Hernán (descargas oficiales,
   verificadas con su checksum).
 | Presentación `Sprint10_SENNIAF.pptx` | En la computadora de Tiphany. Cambiar "base local" por "PostgreSQL 17 en Neon" | Tiphany |
