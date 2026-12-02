@@ -23,8 +23,10 @@
 - **Textos largos (2026-12-01):** en el ensayo, la lista de espera tardaba 12 s y la búsqueda 14 s
   contra Neon. Causa: 9 campos `@Lob` guardados como *large objects* (`oid`). Ahora son `text`;
   `MigracionTextoLargo` convierte la base al arrancar. Probado en una copia de Neon: 53 de 53
-  textos idénticos y búsqueda en 0.58 s. **Desde esa migración, todos deben hacer Pull antes de
-  conectarse a Neon: el código anterior ya no lee esas columnas.**
+  textos idénticos y búsqueda en 0.58 s. **Aplicada en Neon el 2026-12-01 (PR #4)**, con respaldo
+  previo `data/respaldos/senniaf-20261201-2120.dump`: 53 de 53 textos idénticos, 0 columnas `oid`.
+  **Desde entonces, todos deben hacer Pull antes de conectarse a Neon: el código anterior ya no
+  lee esas columnas.**
 
 ### Puerto 8080 ocupado
 
