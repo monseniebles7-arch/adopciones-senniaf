@@ -107,14 +107,16 @@ public class MigracionTextoLargo implements InitializingBean {
             // 1. Guardar los large objects que usan estas columnas, para borrarlos al final.
             st.execute("CREATE TEMP TABLE migracion_lo (lo oid) ON COMMIT DROP");
             for (String[] tc : pendientes) {
-                st.execute("INSERT INTO migracion_lo SELECT DISTINCT " + tc[1] + " FROM " + tc[0]
-                        + " WHERE " + tc[1] + " IS NOT NULL");
+                String sql = "INSERT INTO migracion_lo SELECT DISTINCT " + tc[1] + " FROM " + tc[0]
+                        + " WHERE " + tc[1] + " IS NOT NULL";
+                st.execute(sql); // NOSONAR nombres fijos de COLUMNAS, no vienen de un usuario
             }
             // 2. Cambiar cada columna a text con el contenido de su large object.
             //    Los nombres son fijos (COLUMNAS), no vienen de ningun usuario.
             for (String[] tc : pendientes) {
-                st.execute("ALTER TABLE " + tc[0] + " ALTER COLUMN " + tc[1] + " TYPE text USING "
-                        + "convert_from(lo_get(" + tc[1] + "), 'UTF8')"); // NOSONAR nombres fijos
+                String sql = "ALTER TABLE " + tc[0] + " ALTER COLUMN " + tc[1] + " TYPE text USING "
+                        + "convert_from(lo_get(" + tc[1] + "), 'UTF8')";
+                st.execute(sql); // NOSONAR nombres fijos de COLUMNAS, no vienen de un usuario
             }
             // 3. Borrar los large objects, que ya no usa nadie.
             int borrados;
