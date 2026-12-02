@@ -45,17 +45,18 @@ public class MigracionTextoLargo implements InitializingBean {
 
     private static final Logger log = LoggerFactory.getLogger(MigracionTextoLargo.class);
 
-    /** Tabla y columna de cada campo que fue @Lob hasta el Sprint 10. */
-    static final List<String[]> COLUMNAS = List.of(
-            new String[]{"dictamenes_idoneidad", "observacion"},
-            new String[]{"dictamenes_idoneidad", "justificacion_cambio"},
-            new String[]{"eventos_expediente", "descripcion"},
-            new String[]{"eventos_familia", "descripcion"},
-            new String[]{"expedientes", "observaciones"},
-            new String[]{"expedientes", "detalle_necesidades"},
-            new String[]{"familias_solicitantes", "direccion"},
-            new String[]{"familias_solicitantes", "detalle_aceptacion"},
-            new String[]{"familias_solicitantes", "motivacion"});
+    /** Tabla y columna de cada campo que fue @Lob hasta el Sprint 10, como {tabla, columna}. */
+    static final List<String[]> COLUMNAS = """
+            dictamenes_idoneidad.observacion
+            dictamenes_idoneidad.justificacion_cambio
+            eventos_expediente.descripcion
+            eventos_familia.descripcion
+            expedientes.observaciones
+            expedientes.detalle_necesidades
+            familias_solicitantes.direccion
+            familias_solicitantes.detalle_aceptacion
+            familias_solicitantes.motivacion
+            """.lines().map(l -> l.strip().split("\\.")).toList();
 
     private final DataSource dataSource;
 

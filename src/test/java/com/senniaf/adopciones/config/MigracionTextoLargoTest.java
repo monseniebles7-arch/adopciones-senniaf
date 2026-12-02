@@ -124,6 +124,18 @@ class MigracionTextoLargoTest {
     }
 
     @Test
+    @DisplayName("La lista tiene las nueve columnas que fueron @Lob, bien separadas en tabla y columna")
+    void listaDeColumnas() {
+        List<String> esperadas = List.of(
+                "dictamenes_idoneidad|observacion", "dictamenes_idoneidad|justificacion_cambio",
+                "eventos_expediente|descripcion", "eventos_familia|descripcion",
+                "expedientes|observaciones", "expedientes|detalle_necesidades",
+                "familias_solicitantes|direccion", "familias_solicitantes|detalle_aceptacion",
+                "familias_solicitantes|motivacion");
+        assertEquals(esperadas, MigracionTextoLargo.COLUMNAS.stream().map(tc -> String.join("|", tc)).toList());
+    }
+
+    @Test
     @DisplayName("Solo convierte las columnas que siguen siendo oid")
     void soloLasPendientes() {
         List<String> sql = MigracionTextoLargo.sentencias(List.<String[]>of(new String[]{"expedientes", "observaciones"}));
