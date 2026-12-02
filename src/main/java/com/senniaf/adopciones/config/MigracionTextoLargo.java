@@ -84,7 +84,7 @@ public class MigracionTextoLargo implements InitializingBean {
         }
     }
 
-    private static List<String[]> columnasOid(Connection c) throws SQLException {
+    static List<String[]> columnasOid(Connection c) throws SQLException {
         List<String[]> pendientes = new ArrayList<>();
         String sql = "SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() "
                 + "AND table_name = ? AND column_name = ? AND udt_name = 'oid'";
@@ -100,28 +100,38 @@ public class MigracionTextoLargo implements InitializingBean {
         return pendientes;
     }
 
-    private static void migrar(Connection c, List<String[]> pendientes) throws SQLException {
+    /**
+     * Sentencias de la migracion, en orden: guardar los large objects que usan
+     * las columnas (para borrarlos al final) y cambiar cada columna a text con
+     * el contenido de su large object. Los nombres salen de COLUMNAS, que es
+     * fijo: no vienen de ningun usuario.
+     */
+    static List<String> sentencias(List<String[]> pendientes) {
+        List<String> sql = new ArrayList<>();
+        sql.add("CREATE TEMP TABLE migracion_lo (lo oid) ON COMMIT DROP");
+        for (String[] tc : pendientes) {
+            sql.add("INSERT INTO migracion_lo SELECT DISTINCT " + tc[1] + " FROM " + tc[0]
+                    + " WHERE " + tc[1] + " IS NOT NULL");
+        }
+        for (String[] tc : pendientes) {
+            sql.add("ALTER TABLE " + tc[0] + " ALTER COLUMN " + tc[1]
+                    + " TYPE text USING convert_from(lo_get(" + tc[1] + "), 'UTF8')");
+        }
+        return sql;
+    }
+
+    static final String BORRAR_LARGE_OBJECTS = "SELECT count(lo_unlink(lo)) FROM (SELECT DISTINCT lo FROM migracion_lo) x "
+            + "WHERE EXISTS (SELECT 1 FROM pg_largeobject_metadata m WHERE m.oid = x.lo)";
+
+    static void migrar(Connection c, List<String[]> pendientes) throws SQLException {
         boolean autoCommit = c.getAutoCommit();
         c.setAutoCommit(false);
         try (Statement st = c.createStatement()) {
-            // 1. Guardar los large objects que usan estas columnas, para borrarlos al final.
-            st.execute("CREATE TEMP TABLE migracion_lo (lo oid) ON COMMIT DROP");
-            for (String[] tc : pendientes) {
-                String sql = "INSERT INTO migracion_lo SELECT DISTINCT " + tc[1] + " FROM " + tc[0]
-                        + " WHERE " + tc[1] + " IS NOT NULL";
+            for (String sql : sentencias(pendientes)) {
                 st.execute(sql); // NOSONAR nombres fijos de COLUMNAS, no vienen de un usuario
             }
-            // 2. Cambiar cada columna a text con el contenido de su large object.
-            //    Los nombres son fijos (COLUMNAS), no vienen de ningun usuario.
-            for (String[] tc : pendientes) {
-                String sql = "ALTER TABLE " + tc[0] + " ALTER COLUMN " + tc[1] + " TYPE text USING "
-                        + "convert_from(lo_get(" + tc[1] + "), 'UTF8')";
-                st.execute(sql); // NOSONAR nombres fijos de COLUMNAS, no vienen de un usuario
-            }
-            // 3. Borrar los large objects, que ya no usa nadie.
             int borrados;
-            try (ResultSet rs = st.executeQuery("SELECT count(lo_unlink(lo)) FROM (SELECT DISTINCT lo FROM migracion_lo) x "
-                    + "WHERE EXISTS (SELECT 1 FROM pg_largeobject_metadata m WHERE m.oid = x.lo)")) {
+            try (ResultSet rs = st.executeQuery(BORRAR_LARGE_OBJECTS)) {
                 rs.next();
                 borrados = rs.getInt(1);
             }
