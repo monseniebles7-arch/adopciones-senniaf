@@ -46,7 +46,8 @@ Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01.
 | FAM-2026-0004 Jorge Herrera Demo | Idónea · 6-10, **prefiere niño** → descartada |
 | FAM-2026-0005 Sofía Méndez Demo | Autorregistro desde el inicio, asignada a `tecnico1`. Acceso: `familia.demo@senniaf.test` / `FamiliaDemo2026` |
 
-- **No se ha hecho ninguna búsqueda** sobre Emilia: la primera queda para el ensayo o la demo.
+- Emilia ya tiene 4 búsquedas registradas, del ensayo del 2026-12-01. Sirven para mostrar
+  *Búsquedas anteriores* (HU-08.4).
 - El PDF de la resolución está cifrado en `data/documentos` **de la computadora de Hernán**,
   no en Neon. Desde otra computadora se ve el expediente, pero el PDF no se descarga.
   → La demo se hace desde la computadora de Hernán.
@@ -58,7 +59,7 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
 
 | Qué | Estado | Quién |
 |---|---|---|
-| Ensayo completo de la demo en las pantallas | Sin hacer | Equipo |
+| Ensayo de la demo en las pantallas | Hecho el 2026-12-01 contra Neon: Familia, Juez (historial y PDF), Técnico (búsqueda: Laura y Carlos; Ana y Jorge descartadas; ficha de Laura) y Admin (auditoría). Falta que lo ensaye el equipo con su guion | Equipo |
 | Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). Requieren Playwright | |
 | **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Analiza `main`. Hallazgos reales corregidos (PR #3). Falta marcar 4 hallazgos como *Accept* en SonarCloud (`docs/qa/SONARCLOUD.md`, sección 7) | Hernán |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
