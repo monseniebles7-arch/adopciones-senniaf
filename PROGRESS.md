@@ -20,6 +20,11 @@
   tener **la misma** `DOCUMENTOS_CLAVE`.
 - Comprobado: arranca, crea tablas y usuarios, entran los 4 roles, consola H2 responde 401.
 - Neon "duerme" la base tras unos minutos sin uso: la primera petición tarda ~1 s más.
+- **Textos largos (2026-12-01):** en el ensayo, la lista de espera tardaba 12 s y la búsqueda 14 s
+  contra Neon. Causa: 9 campos `@Lob` guardados como *large objects* (`oid`). Ahora son `text`;
+  `MigracionTextoLargo` convierte la base al arrancar. Probado en una copia de Neon: 53 de 53
+  textos idénticos y búsqueda en 0.58 s. **Desde esa migración, todos deben hacer Pull antes de
+  conectarse a Neon: el código anterior ya no lee esas columnas.**
 
 ### Puerto 8080 ocupado
 
@@ -55,7 +60,7 @@ Técnico (buscar familias, *Ver ficha* de Laura) → Admin (auditoría).
 |---|---|---|
 | Ensayo completo de la demo en las pantallas | Sin hacer | Equipo |
 | Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). Requieren Playwright | |
-| **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Analiza `main`. PR #3 corrige los hallazgos reales; falta fusionarlo y marcar 4 hallazgos como *Accept* en SonarCloud (`docs/qa/SONARCLOUD.md`, sección 7) | Hernán |
+| **SonarCloud** — análisis del proyecto completo | Activo desde el 2026-12-01 (token y variables en GitHub). El PR #2 ya pasó el Quality Gate. Analiza `main`. Hallazgos reales corregidos (PR #3). Falta marcar 4 hallazgos como *Accept* en SonarCloud (`docs/qa/SONARCLOUD.md`, sección 7) | Hernán |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)

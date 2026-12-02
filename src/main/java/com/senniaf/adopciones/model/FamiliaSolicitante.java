@@ -7,7 +7,6 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
@@ -62,7 +61,7 @@ public class FamiliaSolicitante {
     @Column(name = "provincia_residencia", length = 60) private String provinciaResidencia;
     @Column(name = "distrito_residencia", length = 60) private String distritoResidencia;
     @Column(name = "corregimiento_residencia", length = 60) private String corregimientoResidencia;
-    @Lob @Column(length = 400) private String direccion;
+    @Column(columnDefinition = "text") private String direccion;
     @Column(name = "tipo_vivienda", length = 40) private String tipoVivienda;
     @Column(name = "habitaciones") private Integer habitaciones;
     @Column(name = "personas_hogar") private Integer personasHogar;
@@ -83,8 +82,8 @@ public class FamiliaSolicitante {
     @Column(name = "sexo_preferencia", length = 20) private String sexoPreferencia;
     @Column(name = "acepta_hermanos", length = 4) private String aceptaHermanos;
     @Column(name = "acepta_necesidades", length = 4) private String aceptaNecesidades;
-    @Lob @Column(name = "detalle_aceptacion", length = 600) private String detalleAceptacion;
-    @Lob @Column(length = 1000) private String motivacion;
+    @Column(name = "detalle_aceptacion", columnDefinition = "text") private String detalleAceptacion;
+    @Column(columnDefinition = "text") private String motivacion;
 
     // ---------------------- 6. Declaraciones ------------------------------
     @Column(name = "declaracion_veracidad") private Boolean declaracionVeracidad;
