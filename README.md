@@ -57,6 +57,14 @@ recorrido completo de 50 peticiones contra PostgreSQL 17 sin fallos.
 4. Nunca subir estos valores a GitHub. `DOCUMENTOS_CLAVE` no se puede
    cambiar después sin perder los documentos ya cifrados.
 
+Textos largos (Sprint 10, después del ensayo): nueve campos de texto estaban
+como `@Lob`, que en PostgreSQL se guarda como *large object* y obliga a varios
+viajes a la base por cada valor. Contra Neon, la lista de espera tardaba 12 s y
+la búsqueda de familias 14 s. Ahora son columnas `text`. `MigracionTextoLargo`
+convierte una sola vez las columnas viejas al arrancar, antes que JPA, y en una
+transacción. **Después de esa migración, una versión anterior del código ya no
+puede leer esa base: todos deben hacer Pull antes de usar la nube.**
+
 Límites conocidos: los documentos cifrados siguen en la carpeta
 `DOCUMENTOS_RUTA` del servidor donde corre la aplicación, no en la base;
 y el límite de envíos del registro público vive en la memoria de cada

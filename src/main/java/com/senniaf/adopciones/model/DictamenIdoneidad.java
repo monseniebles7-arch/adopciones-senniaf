@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -50,8 +49,7 @@ public class DictamenIdoneidad {
     @Column(nullable = false, length = 20)
     private ResultadoIdoneidad resultado;
 
-    @Lob
-    @Column(nullable = false, length = 2000)
+    @Column(nullable = false, columnDefinition = "text")
     private String observacion;
 
     /**
@@ -82,8 +80,7 @@ public class DictamenIdoneidad {
      * Por que se cambio el dictamen anterior. Vacia en un dictamen
      * emitido por primera vez; obligatoria en uno que sustituye a otro.
      */
-    @Lob
-    @Column(name = "justificacion_cambio", length = 1000)
+    @Column(name = "justificacion_cambio", columnDefinition = "text")
     private String justificacionCambio;
 
     /** Fin de la vigencia: cuando otro dictamen lo sustituyo. */

@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -41,8 +40,7 @@ public class EventoExpediente {
     private TipoEvento tipo;
 
     /** Que paso, en palabras: "Cambio motivo_ingreso de abandono a orfandad". */
-    @Lob
-    @Column(length = 1000)
+    @Column(columnDefinition = "text")
     private String descripcion;
 
     @Column(nullable = false, length = 60)

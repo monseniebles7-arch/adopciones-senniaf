@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
@@ -44,8 +43,7 @@ public class EventoFamilia {
     @Column(nullable = false, length = 20)
     private TipoEvento tipo;
 
-    @Lob
-    @Column(length = 1000)
+    @Column(columnDefinition = "text")
     private String descripcion;
 
     @Column(nullable = false, length = 60)

@@ -7,7 +7,6 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
@@ -109,8 +108,7 @@ public class Expediente {
     @Column(name = "motivo_ingreso", length = 40)
     private String motivoIngreso;
 
-    @Lob
-    @Column(length = 500)
+    @Column(columnDefinition = "text")
     private String observaciones;
 
     // ---------------- 3. Familia de origen ----------------
@@ -136,8 +134,7 @@ public class Expediente {
     @Column(name = "necesidades_especiales", length = 20)
     private String necesidadesEspeciales;      // si | no | no_evaluado
 
-    @Lob
-    @Column(name = "detalle_necesidades", length = 300)
+    @Column(name = "detalle_necesidades", columnDefinition = "text")
     private String detalleNecesidades;
 
     @Column(name = "pueblo_indigena", length = 40)
