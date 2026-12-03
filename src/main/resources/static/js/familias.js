@@ -97,10 +97,10 @@
       tdFamilia,
       celda(MODALIDAD[f.modalidadSolicitada] || f.modalidadSolicitada),
       celda(residencia),
-      celda(f.rangoEdad),
+      celda(f.rangoEdad, 'junto'),
       tdEstado,
       celda(f.tecnicoAsignado),
-      celda(f.fechaCreacion)
+      celda((f.fechaCreacion || '').slice(0, 10), 'junto')
     );
     return tr;
   }

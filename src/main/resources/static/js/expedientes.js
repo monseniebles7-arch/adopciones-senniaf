@@ -67,7 +67,7 @@
     tr.appendChild(tdNum);
 
     tr.appendChild(celda(exp.nombreCompleto));
-    tr.appendChild(celda(exp.edad));
+    tr.appendChild(celda(exp.edad, 'junto'));
     tr.appendChild(celda(ETIQUETA_MODALIDAD[exp.modalidadAcogida] || exp.modalidadAcogida));
 
     const tdEstado = document.createElement('td');

@@ -202,7 +202,7 @@
   function pintarEdad() {
     const salida = document.getElementById('edad-out');
     const a = anios(form.fecha_nacimiento.value);
-    salida.textContent = (a === null || a < 0) ? '—' : a + ' años';
+    salida.textContent = (a === null || a < 0) ? '' : a + ' años';
   }
 
   // ------------------------------------------------------------------

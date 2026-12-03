@@ -36,7 +36,7 @@
     linear-gradient(
         180deg,
         rgba(244, 246, 249, 1) 0%,
-        rgba(244, 246, 249, 0.75) 100%
+        rgba(244, 246, 249, 0.9) 100%
     ),
     url("../img/bg.jpg");
     background-size: cover;
