@@ -55,9 +55,9 @@ Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01.
   no en Neon. Desde otra computadora se ve el expediente, pero el PDF no se descarga.
   → La demo se hace desde la computadora de Hernán.
 
-**Guion paso a paso: [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md)** (lámina 4). Familia (Sofía, *Mi
+**Guion hablado (3:30; corta 2:55): [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md)** y [PDF para el celular](docs/GUION_DEMO.pdf) (lámina 4). Familia (Sofía, *Mi
 proceso*) → Juez (historial jurídico de Emilia) → Técnico (buscar familias, *Ver ficha* de Laura) →
-Admin (auditoría). El PDF de la resolución está en blanco: se descarga, pero no se abre.
+Admin (auditoría). El PDF de la resolución está en blanco: no abrirlo.
 
 ## Pendiente
 
@@ -68,6 +68,7 @@ Admin (auditoría). El PDF de la resolución está en blanco: se descarga, pero 
 | Presentación | `Sprint10_SENNIAF_actualizada.pptx`, en la carpeta de fuera del repo: cifras, Neon, ZAP, JMeter, SonarCloud, riesgos y capturas al día. Falta que Tiphany la revise y la adopte | Tiphany |
 | Factura Sprint 10 | **Decidido el 2026-12-02: manda la presentación.** ₦33,930, 62 h (10, 10, 16, 14, 12), acumulado ₦690,310. Ya no vale la propuesta de 38 h y ₦23,868. Falta presentarla y ver cuánto acepta la profesora | Equipo |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
+| Sesión en el servidor | Probado el 2026-12-02: 4 roles en 4 pestañas no se mezclan y cada uno ve solo lo suyo. Límite conocido: *Cerrar sesión* borra el token de la pestaña, pero el servidor lo acepta hasta que vence (60 min). Además, el login dice que la sesión se cierra por inactividad y en realidad vence a los 60 min fijos. Para después de la entrega | |
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)
 
