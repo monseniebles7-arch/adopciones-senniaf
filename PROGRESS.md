@@ -4,7 +4,7 @@
 
 ## Dónde quedó todo
 
-- Sprint 10 en `main` (PR #1 a #6 fusionados), GitHub Actions en verde: **139 pruebas**, cobertura
+- Sprint 10 en `main` (PR #1 a #8 fusionados), GitHub Actions en verde: **139 pruebas**, cobertura
   de líneas 85.4 %.
 - Sprint 10 hecho en código: HU-08.2 a HU-08.5, registro y panel de familias (*Mi proceso*),
   PostgreSQL por variables de entorno, secretos fuera del código y consola H2 cerrada.
@@ -37,7 +37,8 @@ configuración y abrir `http://localhost:8081`.
 
 ## Datos de la demo en Neon (todos ficticios)
 
-Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01.
+Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01 y `scripts/demo/cargar-mas-datos.sh` el
+2026-12-02 (respaldo previo: `data/respaldos/senniaf-20261202-1942.dump`).
 
 | Dato | Detalle |
 |---|---|
@@ -48,8 +49,12 @@ Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01.
 | FAM-2026-0003 Ana Castillo Demo | Idónea · 4-8, **no acepta hermanos** → descartada |
 | FAM-2026-0004 Jorge Herrera Demo | Idónea · 6-10, **prefiere niño** → descartada |
 | FAM-2026-0005 Sofía Méndez Demo | Autorregistro desde el inicio, asignada a `tecnico1`. Acceso: `familia.demo@senniaf.test` / `FamiliaDemo2026` |
+| EXP-2026-0003 a 0007 (relleno) | Valentina y Samuel *En proceso judicial*; Diego y Camila *En protección*; Lucía *Reintegrada*, que se cierra sola el 2026-12-09 |
+| FAM-2026-0006 a 0011 (relleno) | Roberto, Patricia y Elena *En evaluación*; Marcos y Daniela *Registradas*; Tomás *No idónea* |
 
-- Emilia ya tiene 4 búsquedas registradas, del ensayo del 2026-12-01. Sirven para mostrar
+- **El relleno no tiene familias idóneas a propósito**: la búsqueda cuenta toda la lista de espera y
+  Emilia tiene que seguir dando "2 de 4" (guion y presentación). No emitir dictámenes antes de la demo.
+- Emilia ya tiene varias búsquedas registradas, de los ensayos. Sirven para mostrar
   *Búsquedas anteriores* (HU-08.4).
 - El PDF de la resolución está cifrado en `data/documentos` **de la computadora de Hernán**,
   no en Neon. Desde otra computadora se ve el expediente, pero el PDF no se descarga.
@@ -68,7 +73,7 @@ Admin (auditoría). El PDF de la resolución está en blanco: no abrirlo.
 | Presentación | `Sprint10_SENNIAF_actualizada.pptx`, en la carpeta de fuera del repo: cifras, Neon, ZAP, JMeter, SonarCloud, riesgos y capturas al día. Falta que Tiphany la revise y la adopte | Tiphany |
 | Factura Sprint 10 | **Decidido el 2026-12-02: manda la presentación.** ₦33,930, 62 h (10, 10, 16, 14, 12), acumulado ₦690,310. Ya no vale la propuesta de 38 h y ₦23,868. Falta presentarla y ver cuánto acepta la profesora | Equipo |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
-| Sesión en el servidor | Probado el 2026-12-02: 4 roles en 4 pestañas no se mezclan y cada uno ve solo lo suyo. Límite conocido: *Cerrar sesión* borra el token de la pestaña, pero el servidor lo acepta hasta que vence (60 min). Además, el login dice que la sesión se cierra por inactividad y en realidad vence a los 60 min fijos. Para después de la entrega | |
+| Sesión en el servidor | Probado el 2026-12-02: 4 roles en 4 pestañas no se mezclan y cada uno ve solo lo suyo. Límite conocido: *Cerrar sesión* borra el token de la pestaña, pero el servidor lo acepta hasta que vence (60 min). Para después de la entrega | |
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)
 

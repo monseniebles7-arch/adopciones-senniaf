@@ -4,21 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inicio | SENNIAF</title>
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <style>
-  .page { max-width: 720px; margin: 0 auto; padding: 40px 24px; }
-  .page h1 { font: 700 1.75rem var(--font-head); margin: 0 0 6px; }
-  .cards { display: grid; gap: 14px; margin-top: 24px; }
+  .page { max-width: 1080px; margin: 0 auto; padding: 36px 24px 56px; }
+  .page h1 { font: 700 2rem/1.2 var(--font-head); margin: 0 0 6px; }
+  .page > p { margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; margin-top: 24px; }
   .card {
-    display: block; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 8px; text-decoration: none; color: var(--ink);
+    display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink);
   }
-  .card:hover { border-color: var(--blue); }
+  .card:hover { border-color: var(--blue); box-shadow: 0 6px 18px rgba(21, 34, 56, .08); }
+  .card .icono { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: var(--blue-tint); color: var(--blue); }
   .card strong { display: block; font-size: 1.0625rem; margin-bottom: 2px; }
-  .card span { color: var(--muted); font-size: .9375rem; }
+  .card div span { color: var(--muted); font-size: .9375rem; }
+  .cards > p { grid-column: 1 / -1; margin: 4px 0 0; }
 </style>
 </head>
 <body>
@@ -41,53 +45,53 @@
          Es comodidad visual; quien bloquea de verdad es el backend. -->
     <!-- Consulta operativa: Equipo Tecnico y Juez. El Administrador usa auditoria. -->
     <a class="card" href="expedientes.html" data-roles="TECNICO,JUEZ" hidden>
-      <strong>Consultar expedientes</strong>
-      <span>Buscar un expediente, ver su ficha y su historial de cambios (HU-03).</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h4l2 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span>
+      <div><strong>Consultar expedientes</strong><span>Buscar un expediente, ver su ficha y su historial de cambios.</span></div>
     </a>
 
     <a class="card" href="registro_menor.html" data-roles="TECNICO" hidden>
-      <strong>Registrar menor</strong>
-      <span>Crear el expediente digital de un menor (HU-02).</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5M19 8v6M16 11h6"/></svg></span>
+      <div><strong>Registrar menor</strong><span>Crear el expediente digital de un menor.</span></div>
     </a>
 
     <!-- HU-05: el otro lado del sistema. Hasta aquí todo giraba en
          torno al menor; esta es la primera pantalla sobre quien lo
          recibiría. -->
     <a class="card" href="familias.html" data-roles="TECNICO,JUEZ" hidden>
-      <strong>Familias solicitantes</strong>
-      <span>Registrar y consultar las familias que solicitan adopción o acogimiento (HU-05).</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2 19c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5M16 14c3 0 5.5 1.5 5.5 5"/></svg></span>
+      <div><strong>Familias solicitantes</strong><span>Registrar y consultar las familias que solicitan adopción o acogimiento.</span></div>
     </a>
 
     <a class="card" href="familias.html?estado=REGISTRADA&mias=1" data-roles="TECNICO" hidden>
-      <strong>Solicitudes nuevas asignadas a mí</strong>
-      <span>Revisar las nuevas solicitudes de familias que tienes a cargo y comenzar su atención.</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l2 3h4l2-3h4M4 13l3-8h10l3 8v6H4z"/></svg></span>
+      <div><strong>Solicitudes nuevas asignadas a mí</strong><span>Revisar las nuevas solicitudes de familias que tienes a cargo y comenzar su atención.</span></div>
     </a>
 
     <!-- HU-06.3 (Sprint 7): lista de espera para Equipo Tecnico y Juez. -->
     <a class="card" href="lista_espera.html" data-roles="TECNICO,JUEZ" hidden>
-      <strong>Lista de espera</strong>
-      <span>Familias idóneas en el orden en que esperan su turno (HU-06.3).</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+      <div><strong>Lista de espera</strong><span>Familias idóneas en el orden en que esperan su turno.</span></div>
     </a>
 
     <!-- Sprint 8 (decisión del PO): expedientes que se cierran solos. -->
     <a class="card" href="cierres_automaticos.html" data-roles="TECNICO" hidden>
-      <strong>Cierres automáticos</strong>
-      <span>Expedientes en etapa final por cerrarse y los que cerró el sistema.</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <div><strong>Cierres automáticos</strong><span>Expedientes en etapa final por cerrarse y los que cerró el sistema.</span></div>
     </a>
 
     <a class="card" href="crear-usuario.html" data-roles="ADMINISTRADOR" hidden>
-      <strong>Crear usuario</strong>
-      <span>Dar acceso a una nueva persona autorizada (HU-01).</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+      <div><strong>Crear usuario</strong><span>Dar acceso a una nueva persona autorizada.</span></div>
     </a>
 
     <a class="card" href="auditoria.html" data-roles="ADMINISTRADOR" hidden>
-      <strong>Auditoría del sistema</strong>
-      <span>Revisar quién consultó o realizó cambios en cada expediente o solicitud.</span>
+      <span class="icono" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7zM9 12l2 2 4-4"/></svg></span>
+      <div><strong>Auditoría del sistema</strong><span>Revisar quién consultó o realizó cambios en cada expediente o solicitud.</span></div>
     </a>
 
     <p style="color:var(--muted)" data-roles="ADMINISTRADOR" hidden>Como Administrador del sistema gestionas las cuentas y revisas la actividad registrada. No tienes acceso a las fichas ni a sus documentos.</p>
 
-    <p style="color:var(--muted)" data-roles="JUEZ" hidden>Como Juez consultas expedientes, familias y la lista de espera, y actualizas la etapa jurídica del menor desde la ficha de su expediente (HU-07).</p>
+    <p style="color:var(--muted)" data-roles="JUEZ" hidden>Como Juez consultas expedientes, familias y la lista de espera, y actualizas la etapa jurídica del menor desde la ficha de su expediente.</p>
   </div>
 </main>
 <script src="js/sesion.js"></script>

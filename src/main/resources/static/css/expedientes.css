@@ -42,6 +42,7 @@ table.expedientes th {
 table.expedientes tbody tr:last-child td { border-bottom: 0; }
 table.expedientes tbody tr:hover { background: var(--blue-tint); }
 table.expedientes .num { font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
+table.expedientes td:first-child, table.expedientes .num, table.expedientes .junto { white-space: nowrap; }
 table.expedientes a { color: var(--blue); font-weight: 700; text-decoration: none; }
 table.expedientes a:hover { text-decoration: underline; }
 
@@ -249,3 +250,6 @@ dl.datos dd.vacia { color: var(--muted); font-style: italic; }
   .ficha-candidata { position: absolute; left: 0; top: 0; width: 100%; border: 0; background: #fff; }
   .ficha-acciones, #btn-cerrar-ficha { display: none !important; }
 }
+
+/* Separación entre campos en los formularios de la ficha */
+.bloque .field + .field { margin-top: 16px; }

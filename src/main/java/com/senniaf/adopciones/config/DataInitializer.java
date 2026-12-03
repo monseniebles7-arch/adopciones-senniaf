@@ -34,9 +34,20 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         crearSiNoExiste("admin", "Admin123!", Rol.ADMINISTRADOR, "Administrador General");
-        crearSiNoExiste("tecnico1", "Tecnico123!", Rol.TECNICO, "Tecnico de Ejemplo");
+        crearSiNoExiste("tecnico1", "Tecnico123!", Rol.TECNICO, "Técnico de Ejemplo");
         crearSiNoExiste("juez1", "Juez123!", Rol.JUEZ, "Juez de Ejemplo");
+        corregirNombre("tecnico1", "Tecnico de Ejemplo", "Técnico de Ejemplo");
         familiaService.asignarPendientesSinResponsable();
+    }
+
+    /** Las bases creadas antes del Sprint 10 guardaron este nombre sin tilde. */
+    private void corregirNombre(String username, String anterior, String correcto) {
+        usuarioRepository.findByUsername(username)
+                .filter(u -> anterior.equals(u.getNombreCompleto()))
+                .ifPresent(u -> {
+                    u.setNombreCompleto(correcto);
+                    usuarioRepository.save(u);
+                });
     }
 
     private void crearSiNoExiste(String username, String passwordSinHashear, Rol rol, String nombreCompleto) {

@@ -27,6 +27,7 @@ body.login-body {
     justify-content: space-between;
 }
 .login-intro .brand-mark {
+  background-image: url("../img/logo-claro.svg");
   font-family: var(--font-head); font-weight: 700; font-size: 1.375rem; color: #fff;
 }
 .login-intro .brand-mark small { display: block; font: 400 .875rem var(--font-body); color: #B7C6E8; margin-top: 2px; }

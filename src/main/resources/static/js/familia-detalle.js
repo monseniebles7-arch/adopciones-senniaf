@@ -92,7 +92,7 @@
     document.getElementById('c-modalidad').textContent = et(MODALIDAD, f.modalidadSolicitada) || '—';
     document.getElementById('c-rango').textContent = f.rangoEdad || '—';
     document.getElementById('c-creador').textContent =
-      (f.creadoPor || '—') + (f.fechaCreacion ? ' · ' + f.fechaCreacion : '');
+      (f.creadoPor === 'AUTORREGISTRO' ? 'La familia, en línea' : f.creadoPor || '—') + (f.fechaCreacion ? ' · ' + f.fechaCreacion : '');
     document.getElementById('c-tecnico').textContent = f.tecnicoAsignado || 'Sin asignar';
   }
 
