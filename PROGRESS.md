@@ -60,7 +60,7 @@ Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01 y `scripts/demo/cargar-
   no en Neon. Desde otra computadora se ve el expediente, pero el PDF no se descarga.
   → La demo se hace desde la computadora de Hernán.
 
-**Guion hablado (3:30; corta 2:55): [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md)** y [PDF para el celular](docs/GUION_DEMO.pdf) (lámina 4). Familia (Sofía, *Mi
+**Guion paso a paso (3:30; corta 2:55): [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md)** y [PDF para el celular](docs/GUION_DEMO.pdf) (lámina 4): una página por paso, con fotos marcadas, dónde dejar cada pestaña y qué tocar. Los 17 pasos se recorrieron solo con el ratón en 1366, 1536 y 1920 px, sin fallas. Familia (Sofía, *Mi
 proceso*) → Juez (historial jurídico de Emilia) → Técnico (buscar familias, *Ver ficha* de Laura) →
 Admin (auditoría). El PDF de la resolución está en blanco: no abrirlo.
 
@@ -71,9 +71,16 @@ Admin (auditoría). El PDF de la resolución está en blanco: no abrirlo.
 | Ensayo de la demo en las pantallas | Guion repetido clic por clic el 2026-12-02 contra Neon, sin fallas (base dormida: la 1.ª petición tarda 2.5 s; al reiniciar la app las sesiones siguen). Antes, el 2026-12-01: Familia, Juez (historial y PDF), Técnico (búsqueda: Laura y Carlos; Ana y Jorge descartadas; ficha de Laura) y Admin (auditoría). Falta que lo ensaye el equipo con `docs/GUION_DEMO.md` | Equipo |
 | Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). La presentación las declara como no hechas (láminas 12 y 17) | |
 | Presentación | `Sprint10_SENNIAF_actualizada.pptx`, en la carpeta de fuera del repo: cifras, Neon, ZAP, JMeter, SonarCloud, riesgos y capturas al día. Falta que Tiphany la revise y la adopte | Tiphany |
-| Factura Sprint 10 | **Decidido el 2026-12-02: manda la presentación.** ₦33,930, 62 h (10, 10, 16, 14, 12), acumulado ₦690,310. Ya no vale la propuesta de 38 h y ₦23,868. Falta presentarla y ver cuánto acepta la profesora | Equipo |
+| Factura Sprint 10 | **Cambio pedido por Hernán el 2026-12-02: ₦48,000**, con números redondos como pidió la profesora. Nómina ₦12,000 (las mismas 62 h), operación ₦9,500, cierre técnico a precio fijo ₦15,500 y ganancia ₦11,000. Acumulado ₦704,380. Reemplaza a ₦33,930. Falta que el equipo apruebe los precios fijos, presentarla y ver cuánto acepta la profesora | Equipo |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
 | Sesión en el servidor | Probado el 2026-12-02: 4 roles en 4 pestañas no se mezclan y cada uno ve solo lo suyo. Límite conocido: *Cerrar sesión* borra el token de la pestaña, pero el servidor lo acepta hasta que vence (60 min). Para después de la entrega | |
+
+### Hecho el 2026-12-02 (revisión visual)
+
+- El historial mostraba la etiqueta `BUSQUEDA_FAMILIAS` en clave y encimada con el texto. Ya dice
+  *Búsqueda*, con su color, y la auditoría permite filtrarla.
+- También: estados y roles en clave, filtros recortados en Familias, campo de la resolución sin
+  estilo, fechas más altas que los demás campos y dos ojos en la contraseña (Edge).
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)
 
@@ -101,14 +108,15 @@ presentado.
 | 7 | ₦50,385 | ₦18,000 | ₦588,000 |
 | 8 | ₦48,360 | ₦48,360 | ₦636,360 |
 | 9 | ₦20,020 | ₦20,020 | ₦656,380 |
-| 10 | ₦33,930 | Por aceptar | ₦690,310 si se acepta completo |
+| 10 | ₦48,000 | Por aceptar | ₦704,380 si se acepta completo |
 
 - Lo aceptado sale de la lámina 15 del Sprint 10. Falta cotejarlo con el registro del equipo.
 - La lámina del Sprint 9 decía ₦656,022: ₦358 menos. La diferencia viene de los Sprints 0 a 7, porque
   los Sprints 8 y 9 coinciden.
-- Si aceptan menos de ₦33,930 se actualizan las láminas 2, 12, 13, 14, 15 y 18. Con menos de ₦26,100
+- Si aceptan menos de ₦48,000 se actualizan las láminas 2, 12, 13, 14, 15 y 18. Con menos de ₦37,000
   el Sprint 10 queda en pérdida.
-- Los ₦1,500 de la base en la nube están justificados en la nota de la lámina 14.
+- El cierre técnico (₦15,500) es trabajo fuera de las 62 h: nube ₦5,500, seguridad y rendimiento ₦4,500,
+  diseño ₦2,500, demo y documentación ₦3,000. La justificación está en la nota de la lámina 14.
 
 ## Riesgos conocidos (decirlos en la presentación)
 

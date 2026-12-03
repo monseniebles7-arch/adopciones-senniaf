@@ -117,6 +117,7 @@
     width: 100%; min-height: 46px; padding: 9px 12px; font: inherit; color: var(--ink);
     background: #fff; border: 1.5px solid #8793A8; border-radius: 6px;
   }
+  input[type=date] { height: 46px; }
   textarea { resize: vertical; min-height: 96px; }
   input:disabled, select:disabled { background: #EEF1F5; color: var(--muted); }
   .choices { display: flex; flex-wrap: wrap; gap: 8px 12px; }
@@ -130,6 +131,7 @@
   .check input { margin-top: 3px; }
   .count { font-size: .8125rem; color: var(--muted); text-align: right; margin: 2px 0 0; }
   .age-out { font-size: .875rem; color: var(--ok); font-weight: 700; margin: 4px 0 0; min-height: 1.3em; }
+  .invalid .age-out:empty { display: none; }
 
   .error { display: none; margin: 5px 0 0; font-size: .875rem; font-weight: 700; color: var(--danger); }
   .invalid .error { display: block; }

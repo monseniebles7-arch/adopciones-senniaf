@@ -46,7 +46,7 @@ Srators30 (Diego) creó el repo en el Sprint 1 y salió del equipo en el Sprint 
 | Configuración (base, JWT, documentos, límites) | `src/main/resources/application.properties` |
 | Revisión de secretos al arrancar | `config/ConfiguracionSegura.java` |
 | Usuarios de prueba | `config/DataInitializer.java` |
-| Guion hablado de la demo (3:30) | `docs/GUION_DEMO.md`; para el celular, `docs/GUION_DEMO.pdf` |
+| Guion de la demo paso a paso (3:30) | `docs/GUION_DEMO.md`; para el celular, `docs/GUION_DEMO.pdf` |
 | Datos de la demo (caso de Emilia) | `scripts/demo/cargar-demo.sh`; relleno, `scripts/demo/cargar-mas-datos.sh` |
 | Respaldo y prueba de restauración de la base | `scripts/respaldo/` |
 | ZAP y JMeter (app en H2 en memoria, nunca la nube) | `scripts/qa/`, resultados en `docs/qa/` |
