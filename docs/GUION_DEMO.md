@@ -1,123 +1,132 @@
 # Guion de la demo · Sprint 10
 
-El caso de Emilia, de principio a fin. Va en la **lámina 4** (`Sprint10_SENNIAF`), en vivo.
+El caso de Emilia, para una sola persona. **Completa: unos 3:30 minutos. Corta: unos 2:55** (sin lo marcado con ✂).
+Tiempo calculado a 140 palabras por minuto más los clics: hay que confirmarlo en voz alta.
 
-- **Dura 3 minutos.** La lámina 4 tiene 90 segundos asignados: si no dan más tiempo, usar la
-  [versión de 90 segundos](#versión-de-90-segundos).
-- **Se hace desde la computadora de Hernán**: ahí está guardado el PDF de la resolución.
-- **Uno habla y otro hace clic.** Sugerencia: habla Andrés (es su lámina) y hace clic Hernán.
-- Recorrido completo el 2026-12-01 en un navegador con estos mismos datos: los 4 roles, sin errores.
+Versión para el celular: [`GUION_DEMO.pdf`](GUION_DEMO.pdf).
 
 ## Antes de empezar
 
-### 15 minutos antes
+1. Laptop de Hernán, con corriente e internet.
+2. IntelliJ: **AdopcionesApplication (nube)** y ▶. Espera `Started AdopcionesApplication`.
+3. Abre 4 pestañas con **Ctrl+T** y entra a `localhost:8081` en cada una. **No las dupliques.**
+4. Para abrir a Emilia: **Consultar expedientes** → **EXP-2026-0001**.
+5. A 2 minutos de empezar: **F5** en las 4 y déjalas en su sitio. Eso despierta la base.
+6. Cierra chats, correo y notificaciones.
 
-1. Conectar la laptop a la corriente y al internet (la base está en la nube).
-2. En IntelliJ elegir arriba **AdopcionesApplication (nube)** y pulsar ▶. Esperar a que la
-   consola diga `Started AdopcionesApplication` (unos 15 segundos).
-3. Abrir el navegador en `http://localhost:8081` (en otra computadora, `http://localhost:8080`).
-4. Abrir **4 pestañas nuevas** (Ctrl+T, escribir la dirección en cada una) y entrar con un rol en
-   cada una: botón **Inicio de sesión** → usuario y contraseña → **Entrar**.
-
-| Pestaña | Rol | Usuario | Contraseña | Dejarla en |
+| Pestaña | Rol | Usuario | Contraseña | Déjala en |
 |---|---|---|---|---|
-| 1 | Familia | `familia.demo@senniaf.test` | `FamiliaDemo2026` | *Mi proceso* (abre sola) |
-| 2 | Juez | `juez1` | `Juez123!` | Pantalla de inicio |
-| 3 | Equipo Técnico | `tecnico1` | `Tecnico123!` | Pantalla de inicio |
-| 4 | Administrador | `admin` | `Admin123!` | Pantalla de inicio |
+| 1 | Familia | `familia.demo@senniaf.test` | `FamiliaDemo2026` | *Mi proceso*, arriba del todo |
+| 2 | Juez | `juez1` | `Juez123!` | Emilia, bajado hasta *Historial jurídico* |
+| 3 | Equipo Técnico | `tecnico1` | `Tecnico123!` | Emilia, arriba, con *Familias compatibles* a la vista |
+| 4 | Administrador | `admin` | `Admin123!` | Inicio, **sin** entrar a Auditoría |
 
-> **No duplicar pestañas** (clic derecho → Duplicar): la copia se lleva la sesión de la otra.
-> Cada pestaña nueva tiene su propia sesión, por eso caben los 4 roles a la vez.
+**No tocar:**
 
-### 2 minutos antes
+- **Cambiar etapa** (Juez): no se deshace y Emilia se queda sin búsqueda.
+- **Actualizar** el estado (Técnico, arriba a la derecha).
+- Abrir el PDF de la resolución: está en blanco.
 
-5. Recargar (F5) las 4 pestañas. Esto despierta la base de Neon, que se duerme sin uso, y confirma
-   que ninguna sesión venció (**duran 60 minutos**).
-6. Navegador en pantalla completa (F11) y zoom al 110 %. Cerrar correo, chats y notificaciones.
-7. Dejar abierta la presentación en la lámina 4, por si hay que volver.
+## La demo
 
-## La demo, paso a paso
+### 0. Apertura · 0:00 a 0:15 · Pestaña 1 · Mi proceso
 
-### 1. La familia sabe en qué va · 35 s · pestaña 1
+- **Pasa:** En pantalla ya está *Mi proceso*, de Sofía.
 
-| Clic | Qué se ve | Qué decir |
-|---|---|---|
-| Ir a la **pestaña 1** | *Hola, Sofía Méndez Demo*, estado **Registrada** y *Te acompaña: Tecnico de Ejemplo* | "Sofía se registró sola desde la página de inicio. No tuvo que ir a la oficina." |
-| Señalar **¿Qué sigue?** | El siguiente paso, en palabras simples | "Aquí sabe qué viene, sin llamar a preguntar." |
-| Bajar a **Tu recorrido** | 5 pasos: 2 completados y 3 pendientes | "Ve su avance, pero nunca datos de niños ni de otras familias." |
+> “Profesora, hoy usted es SENNIAF. Le voy a mostrar el caso de Emilia: tiene siete años, un hermano, y espera una familia. La vamos a seguir con las cuatro personas que usan el sistema. Todos los datos son ficticios.”
 
-### 2. El Juez decide con respaldo · 45 s · pestaña 2
+### 1. La familia · 0:15 a 0:50 · Pestaña 1 · Sofía
 
-| Clic | Qué se ve | Qué decir |
-|---|---|---|
-| Ir a la **pestaña 2** → tarjeta **Consultar expedientes** | 2 expedientes: Emilia (*Declarado adoptable*) y Mateo (*En protección*) | "El Juez ve los casos y en qué etapa legal está cada uno." |
-| Clic en el número **EXP-2026-0001** (Emilia) | La ficha de Emilia, 7 años, con un hermano | "Emilia no puede ser adoptable sin la resolución del juzgado: el sistema no lo permite." |
-| Bajar hasta **Historial jurídico** | En protección → En proceso judicial → Declarado adoptable, con la resolución **RES-0457-2026** | "Cada cambio tiene autor, fecha y resolución. Estas líneas no se pueden editar ni borrar." |
-| *(Opcional)* **Descargar resolucion.pdf** | Se descarga el archivo | "El documento se guarda cifrado y descargarlo también queda registrado." |
+- **Haz:** Señala el nombre y *Te acompaña*.
 
-> El PDF es de prueba y **está en blanco**: mostrar que se descarga, pero no abrirlo.
->
-> **No tocar "Nueva etapa" ni "Cambiar etapa".** La única opción es *Adoptado*, no se puede
-> deshacer, y la búsqueda dejaría de aparecer.
+> “Empezamos por Sofía, que quiere adoptar. Se registró sola desde la página de inicio, sin ir a la oficina, y ya tiene un técnico asignado.”
 
-### 3. El equipo busca familia · 70 s · pestaña 3
+- **Haz:** Señala **¿Qué sigue?** y baja a **Tu recorrido**.
 
-| Clic | Qué se ve | Qué decir |
-|---|---|---|
-| Ir a la **pestaña 3** → **Consultar expedientes** → **EXP-2026-0001** | La ficha con la sección **Familias compatibles** | "Esta sección solo le aparece al Equipo Técnico, y solo si el niño ya es adoptable." |
-| Señalar los 3 filtros encendidos | Sexo, hermanos y necesidades | "Vienen encendidos: por defecto, los hermanos no se separan." |
-| Botón **Buscar familias compatibles** | **2 de 4 familias**: Laura y Carlos. *No coinciden: 1 por sexo, 1 por hermanos* | "De 4 familias en espera, 2 pueden recibir a Emilia. Y dice por qué las otras no." |
-| Señalar **Por qué coincide** en Laura | Edad, sexo, hermanos y días en espera | "Cada familia trae sus razones. Esto se puede explicar ante un juez o una auditoría." |
-| Botón **Ver ficha** de Laura | La ficha resumida (HU-08.5) | "Lo necesario para proponer: sin documentos, ingresos, teléfono ni dirección exacta." |
-| Botón **Cerrar ficha** → abrir **Búsquedas anteriores de este menor** | Cada búsqueda con criterios, resultado, autor y fecha | "La búsqueda que acabamos de hacer ya quedó registrada. **El sistema no asigna niños: las personas deciden.**" |
+- **Pasa:** Se ven 5 pasos: 2 completados y 3 pendientes.
 
-> Ya salen búsquedas del ensayo en la lista. Está bien: la de arriba es la nueva.
->
-> **No usar el botón "Actualizar"** del estado, arriba a la derecha: cambiaría el expediente.
+> “Aquí ve qué sigue y en qué paso va: lleva dos de cinco. Ya no tiene que llamar para preguntar.”
 
-### 4. Todo queda registrado · 30 s · pestaña 4
+> “Y lo que no ve es a propósito: ni datos de niños, ni de otras familias.” ✂
 
-| Clic | Qué se ve | Qué decir |
-|---|---|---|
-| Ir a la **pestaña 4** | Solo 2 tarjetas: *Crear usuario* y *Auditoría del sistema* | "El Administrador gestiona cuentas, pero no ve fichas, documentos ni familias." |
-| Tarjeta **Auditoría del sistema** | Arriba, lo que hicieron el técnico y el juez hace un momento | "Todo lo que vieron está aquí, con usuario, rol, fecha y hora, sin datos personales." |
-| *(Opcional)* Escribir `tecnico1` en **Usuario** → **Filtrar** | Solo los movimientos del técnico | |
+### 2. El Juez · 0:50 a 1:20 · Pestaña 2 · Historial jurídico
 
-**Frase de cierre:** "De la solicitud de una familia a una propuesta explicada, con cada paso
-respaldado y con personas tomando las decisiones."
+- **Haz:** Ve a la **pestaña 2**.
 
-Volver a la presentación y seguir con la lámina 5.
+- **Pasa:** El historial de Emilia: *En protección*, *En proceso judicial* y *Declarado adoptable*.
 
-## Versión de 90 segundos
+> “Ahora el Juez. Este es el recorrido legal de Emilia: entró en protección, pasó a proceso judicial y fue declarada adoptable.”
 
-| Tiempo | Qué mostrar |
-|---|---|
-| 15 s | Pestaña 1: *Mi proceso*, sin bajar |
-| 25 s | Pestaña 2: Emilia ya abierta, en el **Historial jurídico** |
-| 40 s | Pestaña 3: Emilia ya abierta → **Buscar familias compatibles** → **Ver ficha** de Laura |
-| 10 s | Pestaña 4: **Auditoría** ya abierta |
+- **Haz:** Señala la resolución **RES-0457-2026**.
 
-Para que alcance, dejar abiertas desde antes la ficha de Emilia (pestañas 2 y 3) y la auditoría
-(pestaña 4). Recargar la pestaña 4 al llegar para que salga lo último.
+> “Para llegar ahí, el sistema exigió la resolución del juzgado, con su número, su fecha y el documento. Sin eso, no deja avanzar.”
+
+> “Y estas líneas no se pueden editar ni borrar. Si mañana hay una auditoría, la respuesta está aquí.” ✂
+
+### 3. El Equipo Técnico · 1:20 a 2:40 · Pestaña 3 · Familias compatibles
+
+- **Haz:** Ve a la **pestaña 3**. Señala los 3 filtros.
+
+> “Como Emilia ya es adoptable, el Equipo Técnico puede buscarle familia. Los filtros vienen encendidos: sexo, hermanos y necesidades. Por defecto, los hermanos no se separan.”
+
+- **Haz:** Clic en **Buscar familias compatibles**. Baja un poco.
+
+- **Pasa:** 2 de 4 familias: Laura y Carlos. *No coinciden: 1 por sexo, 1 por hermanos.*
+
+> “Hay cuatro familias esperando. Dos pueden recibir a Emilia y a su hermano. Las otras dos no, y el sistema dice por qué: una por sexo y otra por hermanos.”
+
+- **Haz:** Señala **Por qué coincide**, en Laura.
+
+> “Cada familia trae sus razones: la edad, la preferencia, los hermanos y cuánto lleva esperando. No es una caja negra.”
+
+- **Haz:** Clic en **Ver ficha**, de Laura. ✂
+
+> “Esta es la ficha de Laura: lo necesario para conversar la propuesta, sin documentos, sin ingresos y sin dirección exacta.” ✂
+
+- **Haz:** Clic en **Cerrar ficha**. Sube, quita el visto de **Grupo de hermanos** y clic en **Buscar familias compatibles**. ✂
+
+- **Pasa:** Ahora salen 3 de 4 familias, con un aviso. ✂
+
+> “¿Y si alguien apaga el filtro de hermanos? Puede, por ejemplo si lo ordena el juzgado. Pero el sistema avisa.” ✂
+
+- **Haz:** Baja y abre **Búsquedas anteriores de este menor**.
+
+> “Y cada búsqueda queda registrada: quién la hizo, con qué criterios y a qué hora. El sistema no asigna niños. Muestra y explica; decide el equipo.”
+
+### 4. El Administrador · 2:40 a 3:05 · Pestaña 4 · Auditoría
+
+- **Haz:** Ve a la **pestaña 4** y clic en **Auditoría del sistema**.
+
+> “Por último, el Administrador. Crea las cuentas, pero no puede ver ni una ficha. Lo que sí ve es la auditoría.”
+
+- **Haz:** Señala la **primera fila**.
+
+- **Pasa:** *Búsqueda de familias compatibles*, de tecnico1, con fecha y hora.
+
+> “Esta línea es la búsqueda que hice hace unos segundos. Todo lo que vimos quedó aquí, con usuario, rol, fecha y hora.”
+
+### 5. Cierre · 3:05 a 3:30 · Pestaña 4 · mira a la profesora
+
+> “En resumen: la familia sabe en qué va, el Juez decide con respaldo, el equipo encuentra familia en segundos y puede explicar por qué. Y todo queda escrito.”
+
+> “Usted nos preguntó cómo mejorar la trazabilidad y los tiempos sin deshumanizar el proceso. Esta es nuestra respuesta: el sistema ordena, las personas deciden. Muchas gracias.”
+
+- **Haz:** Vuelve a la presentación, lámina 5.
 
 ## Si algo falla
 
-| Problema | Qué hacer |
-|---|---|
-| *Port 8080 was already in use* | Agregar `SERVER_PORT=8081` en las variables de entorno y volver a correr |
-| *Tu sesión terminó por seguridad* | Entrar otra vez con la tabla de arriba (pasaron 60 minutos) |
-| Una pestaña tarda o no carga | Esperar 5 segundos y F5: la base estaba dormida |
-| *No se pudo conectar con el servidor* | Mirar IntelliJ: si la app se detuvo, pulsar ▶ y recargar |
-| Se cae el internet | No hay base: seguir con las capturas de las láminas 4, 5 y 6. La base local **no** tiene a Emilia |
-| Otra computadora | Sirve para todo menos descargar el PDF (está cifrado en la de Hernán) |
+- **Tarda en cargar:** “La base está en la nube y despierta en un segundo.” Espera y F5.
+- **Pide iniciar sesión:** Pasaron 60 minutos. Entra de nuevo.
+- **Se cae el internet:** “Se lo muestro con las capturas.” Láminas 4, 5 y 6.
+- **La app se detuvo:** IntelliJ ▶, 15 segundos, y sigue hablando mientras carga.
 
-## Preguntas probables
+## Si preguntan
 
-| Pregunta | Respuesta corta |
-|---|---|
-| ¿El sistema elige la familia? | No. Filtra, explica y registra. La propuesta la hace el Equipo Técnico. |
-| ¿Y si apagan el filtro de hermanos? | Se puede con un motivo. Aparece Ana (3 de 4), sale un aviso y queda registrado. |
-| ¿Por qué Mateo no tiene búsqueda? | Está *En protección*. La sección no aparece y el servidor la rechaza (409) aunque se pida directo. |
-| ¿Puede una familia ver expedientes? | No. Si escribe la dirección, vuelve a *Mi proceso*, y el servidor responde 403. |
-| ¿Dónde están los datos? | En PostgreSQL 17 en Neon (AWS). La app corre en la laptop y los documentos cifrados quedan en su disco: es un riesgo conocido. |
-| ¿Hicieron las pruebas E2E? | No quedaron automatizadas. Hay 139 pruebas automáticas de la API y las reglas, y el recorrido completo en el navegador con los 4 roles. |
+- **¿El sistema escoge la familia?** No. Filtra, explica y registra. La propuesta la hace el Equipo Técnico y decide una persona.
+- **¿Por qué tiene 4 sesiones abiertas?** Solo para ir rápido en la demo. Cada pestaña tiene su propio acceso y el servidor revisa el rol en cada petición. En la oficina, cada quien entra desde su computadora.
+- **¿Una familia puede ver expedientes?** No. Si escribe la dirección, vuelve a Mi proceso, y el servidor le responde 403.
+- **¿Dónde están los datos?** En PostgreSQL, en la nube. La aplicación todavía corre en esta laptop y los documentos cifrados están en su disco. Es un riesgo conocido.
+- **¿Qué tan probado está?** 139 pruebas automáticas, SonarCloud en A, ZAP sin riesgos altos y JMeter sin errores.
+- **¿Hicieron pruebas E2E?** No quedaron automatizadas. El recorrido completo lo hicimos en el navegador, con los cuatro roles.
+
+Al terminar: **Cerrar sesión** en las 4 pestañas y cerrarlas.
