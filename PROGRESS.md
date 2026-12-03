@@ -4,7 +4,7 @@
 
 ## Dónde quedó todo
 
-- Sprint 10 en `main` (PR #1 a #8 fusionados), GitHub Actions en verde: **139 pruebas**, cobertura
+- Sprint 10 en `main` (PR #1 a #9 fusionados), GitHub Actions en verde: **139 pruebas**, cobertura
   de líneas 85.4 %.
 - Sprint 10 hecho en código: HU-08.2 a HU-08.5, registro y panel de familias (*Mi proceso*),
   PostgreSQL por variables de entorno, secretos fuera del código y consola H2 cerrada.
@@ -68,7 +68,7 @@ Admin (auditoría). El PDF de la resolución está en blanco: no abrirlo.
 
 | Qué | Estado | Quién |
 |---|---|---|
-| Ensayo de la demo en las pantallas | Hecho el 2026-12-01 contra Neon: Familia, Juez (historial y PDF), Técnico (búsqueda: Laura y Carlos; Ana y Jorge descartadas; ficha de Laura) y Admin (auditoría). Falta que lo ensaye el equipo con `docs/GUION_DEMO.md` | Equipo |
+| Ensayo de la demo en las pantallas | Guion repetido clic por clic el 2026-12-02 contra Neon, sin fallas (base dormida: la 1.ª petición tarda 2.5 s; al reiniciar la app las sesiones siguen). Antes, el 2026-12-01: Familia, Juez (historial y PDF), Técnico (búsqueda: Laura y Carlos; Ana y Jorge descartadas; ficha de Laura) y Admin (auditoría). Falta que lo ensaye el equipo con `docs/GUION_DEMO.md` | Equipo |
 | Pruebas **E2E** | No están en el repo (prometidas en el Sprint 9). La presentación las declara como no hechas (láminas 12 y 17) | |
 | Presentación | `Sprint10_SENNIAF_actualizada.pptx`, en la carpeta de fuera del repo: cifras, Neon, ZAP, JMeter, SonarCloud, riesgos y capturas al día. Falta que Tiphany la revise y la adopte | Tiphany |
 | Factura Sprint 10 | **Decidido el 2026-12-02: manda la presentación.** ₦33,930, 62 h (10, 10, 16, 14, 12), acumulado ₦690,310. Ya no vale la propuesta de 38 h y ₦23,868. Falta presentarla y ver cuánto acepta la profesora | Equipo |

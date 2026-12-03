@@ -153,7 +153,7 @@
     const dic = f.dictamen || {};
     cuerpo.appendChild(seccion('Dictamen de idoneidad', datosLista([
       ['Resultado', dic.resultado],
-      ['Idónea desde', dic.fechaIdoneidad + ' (' + f.diasEnEspera + ' días, lugar ' + f.posicionListaEspera + ')'],
+      ['Idónea desde', dic.fechaIdoneidad + ' (' + (f.diasEnEspera === 1 ? '1 día' : f.diasEnEspera + ' días') + ', lugar ' + f.posicionListaEspera + ')'],
       ['Emitido por', dic.emitidoPor],
       ['Fundamento', dic.fundamento],
       ['Técnico a cargo', f.tecnicoAsignado]

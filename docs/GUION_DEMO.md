@@ -11,20 +11,21 @@ Versión para el celular: [`GUION_DEMO.pdf`](GUION_DEMO.pdf).
 2. IntelliJ: **AdopcionesApplication (nube)** y ▶. Espera `Started AdopcionesApplication`.
 3. Abre 4 pestañas con **Ctrl+T** y entra a `localhost:8081` en cada una. **No las dupliques.**
 4. Para abrir a Emilia: **Consultar expedientes** → **EXP-2026-0001**.
-5. A 2 minutos de empezar: **F5** en las 4 y déjalas en su sitio. Eso despierta la base.
+5. A 2 minutos de empezar: **F5** en las 4 y vuelve a dejarlas en su sitio. Eso despierta la base.
 6. Cierra chats, correo y notificaciones.
 
 | Pestaña | Rol | Usuario | Contraseña | Déjala en |
 |---|---|---|---|---|
 | 1 | Familia | `familia.demo@senniaf.test` | `FamiliaDemo2026` | *Mi proceso*, arriba del todo |
 | 2 | Juez | `juez1` | `Juez123!` | Emilia, bajado hasta *Historial jurídico* |
-| 3 | Equipo Técnico | `tecnico1` | `Tecnico123!` | Emilia, arriba, con *Familias compatibles* a la vista |
+| 3 | Equipo Técnico | `tecnico1` | `Tecnico123!` | Emilia, bajado hasta que *Familias compatibles* quede arriba |
 | 4 | Administrador | `admin` | `Admin123!` | Inicio, **sin** entrar a Auditoría |
 
 **No tocar:**
 
 - **Cambiar etapa** (Juez): no se deshace y Emilia se queda sin búsqueda.
 - **Actualizar** el estado (Técnico, arriba a la derecha).
+- **Abrir la solicitud completa** (en la ficha de Laura): ahí sí salen los ingresos.
 - Abrir el PDF de la resolución: está en blanco.
 
 ## La demo
@@ -83,7 +84,7 @@ Versión para el celular: [`GUION_DEMO.pdf`](GUION_DEMO.pdf).
 
 > “Esta es la ficha de Laura: lo necesario para conversar la propuesta, sin documentos, sin ingresos y sin dirección exacta.” ✂
 
-- **Haz:** Clic en **Cerrar ficha**. Sube, quita el visto de **Grupo de hermanos** y clic en **Buscar familias compatibles**. ✂
+- **Haz:** Clic en **Cerrar ficha**. Sube a los filtros, quita el visto de **Grupo de hermanos** y clic en **Buscar familias compatibles**. ✂
 
 - **Pasa:** Ahora salen 3 de 4 familias, con un aviso. ✂
 
@@ -115,7 +116,7 @@ Versión para el celular: [`GUION_DEMO.pdf`](GUION_DEMO.pdf).
 
 ## Si algo falla
 
-- **Tarda en cargar:** “La base está en la nube y despierta en un segundo.” Espera y F5.
+- **Tarda en cargar:** “La base está en la nube y despierta en unos segundos.” Espera y F5.
 - **Pide iniciar sesión:** Pasaron 60 minutos. Entra de nuevo.
 - **Se cae el internet:** “Se lo muestro con las capturas.” Láminas 4, 5 y 6.
 - **La app se detuvo:** IntelliJ ▶, 15 segundos, y sigue hablando mientras carga.
