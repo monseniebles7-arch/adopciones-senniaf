@@ -72,6 +72,7 @@
     tdNum.appendChild(enlace);
 
     const tdFamilia = document.createElement('td');
+    tdFamilia.className = 'familia';
     tdFamilia.textContent = f.nombreFamilia;
     if (f.integrantes === 2) {
       const marca = document.createElement('span');

@@ -97,6 +97,8 @@ input[type=text], input[type=password], input[type=email], input[type=search], i
   width: 100%; min-height: 46px; padding: 9px 12px; font: inherit; color: var(--ink);
   background: #fff; border: 1.5px solid #8793A8; border-radius: 6px;
 }
+input::-ms-reveal, input::-ms-clear { display: none; }   /* Edge pone su propio ojo: salían dos */
+input[type=date] { min-height: 0; height: 46px; line-height: 1.2; }   /* el calendario lo hacía más alto que los demás */
 input:disabled, select:disabled { background: #EEF1F5; color: var(--muted); }
 
 .password-field { position: relative; }

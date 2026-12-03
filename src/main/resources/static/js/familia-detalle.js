@@ -56,6 +56,11 @@
     CAMBIO_ESTADO: 'Estado', DOCUMENTO: 'Documento', DICTAMEN: 'Dictamen'
   };
 
+  const ROL = {
+    ADMINISTRADOR: 'Administrador del sistema', TECNICO: 'Equipo técnico', JUEZ: 'Juez',
+    FAMILIA: 'Familia', SISTEMA: 'automático'
+  };
+
   const et = (mapa, v) => mapa[v] || v || '';
 
   /** Pinta una lista de pares etiqueta/valor dentro de un <dl>. */
@@ -165,10 +170,10 @@
       const detalle = document.createElement('div');
       detalle.className = 'detalle';
       const p = document.createElement('p');
-      p.textContent = ev.descripcion;
+      p.textContent = String(ev.descripcion || '').replaceAll(' -> ', ' → ');
       const firma = document.createElement('span');
       firma.className = 'firma';
-      firma.textContent = ev.usuario + ' · ' + ev.rol + ' · ' + ev.fechaHora;
+      firma.textContent = ev.usuario + ' (' + et(ROL, ev.rol) + ') · ' + ev.fechaHora;
       detalle.append(p, firma);
 
       li.append(tipo, detalle);

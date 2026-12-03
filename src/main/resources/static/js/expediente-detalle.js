@@ -19,12 +19,18 @@
   const ETIQUETA_TIPO = {
     CREACION: 'Creación', MODIFICACION: 'Modificación', CONSULTA: 'Consulta',
     CAMBIO_ESTADO: 'Estado', DOCUMENTO: 'Documento',
-    ESTADO_JURIDICO: 'Etapa jurídica'          // Sprint 8 · HU-07.2
+    ESTADO_JURIDICO: 'Etapa jurídica',         // Sprint 8 · HU-07.2
+    BUSQUEDA_FAMILIAS: 'Búsqueda'              // Sprint 10 · HU-08.4
   };
   const ETIQUETA_ROL = {
     ADMINISTRADOR: 'Administrador del sistema', TECNICO: 'Equipo técnico', JUEZ: 'Juez',
     SISTEMA: 'automático'                      // Sprint 8: cierre automático
   };
+
+  /** El historial guarda los estados en clave ("REGISTRADO -> EN_REVISION"): aquí se muestran con su nombre. */
+  const legible = texto => String(texto || '')
+    .replace(/\b(REGISTRADO|EN_REVISION|CERRADO)\b/g, c => ETIQUETA_ESTADO[c])
+    .replaceAll(' -> ', ' → ');
 
   /* Traducciones de los valores que el formulario guarda en clave */
   const DICCIONARIO = {
@@ -178,7 +184,7 @@
       const detalle = document.createElement('div');
       detalle.className = 'detalle';
       const p = document.createElement('p');
-      p.textContent = ev.descripcion;
+      p.textContent = legible(ev.descripcion);
       const firma = document.createElement('p');
       firma.className = 'firma';
       firma.textContent = ev.usuario + ' (' + (ETIQUETA_ROL[ev.rol] || ev.rol) + ') · ' + ev.fechaHora;

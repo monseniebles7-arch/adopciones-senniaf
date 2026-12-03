@@ -11,6 +11,11 @@
   let pagina = 0;
   let totalPaginas = 0;
 
+  const ROL = {
+    ADMINISTRADOR: 'Administrador', TECNICO: 'Equipo técnico', JUEZ: 'Juez',
+    FAMILIA: 'Familia', SISTEMA: 'Automático'
+  };
+
   function celda(valor, clase) {
     const td = document.createElement('td');
     td.textContent = valor || '—';
@@ -46,7 +51,7 @@
         tr.append(
           celda(ev.fechaHora),
           celda(ev.usuario),
-          celda(ev.rol),
+          celda(ROL[ev.rol] || ev.rol),
           celda(ev.accion),
           celda({ EXPEDIENTE: 'Expediente', FAMILIA: 'Solicitud de familia', USUARIO: 'Cuenta de usuario' }[ev.entidad]),
           celda(ev.referencia, 'referencia')

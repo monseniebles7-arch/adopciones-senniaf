@@ -60,7 +60,7 @@ Cargados con `scripts/demo/cargar-demo.sh` el 2026-12-01 y `scripts/demo/cargar-
   no en Neon. Desde otra computadora se ve el expediente, pero el PDF no se descarga.
   → La demo se hace desde la computadora de Hernán.
 
-**Guion hablado (3:30; corta 2:55): [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md)** y [PDF para el celular](docs/GUION_DEMO.pdf) (lámina 4). Familia (Sofía, *Mi
+**Guion paso a paso (3:30; corta 2:55): [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md)** y [PDF para el celular](docs/GUION_DEMO.pdf) (lámina 4): una página por paso, con fotos marcadas, dónde dejar cada pestaña y qué tocar. Los 17 pasos se recorrieron solo con el ratón en 1366, 1536 y 1920 px, sin fallas. Familia (Sofía, *Mi
 proceso*) → Juez (historial jurídico de Emilia) → Técnico (buscar familias, *Ver ficha* de Laura) →
 Admin (auditoría). El PDF de la resolución está en blanco: no abrirlo.
 
@@ -74,6 +74,13 @@ Admin (auditoría). El PDF de la resolución está en blanco: no abrirlo.
 | Factura Sprint 10 | **Decidido el 2026-12-02: manda la presentación.** ₦33,930, 62 h (10, 10, 16, 14, 12), acumulado ₦690,310. Ya no vale la propuesta de 38 h y ₦23,868. Falta presentarla y ver cuánto acepta la profesora | Equipo |
 | CSP y fuentes propias (los 2 medios de ZAP) | Recomendado para después de la entrega | |
 | Sesión en el servidor | Probado el 2026-12-02: 4 roles en 4 pestañas no se mezclan y cada uno ve solo lo suyo. Límite conocido: *Cerrar sesión* borra el token de la pestaña, pero el servidor lo acepta hasta que vence (60 min). Para después de la entrega | |
+
+### Hecho el 2026-12-02 (revisión visual)
+
+- El historial mostraba la etiqueta `BUSQUEDA_FAMILIAS` en clave y encimada con el texto. Ya dice
+  *Búsqueda*, con su color, y la auditoría permite filtrarla.
+- También: estados y roles en clave, filtros recortados en Familias, campo de la resolución sin
+  estilo, fechas más altas que los demás campos y dos ojos en la contraseña (Edge).
 
 ### Hecho el 2026-12-01 (detalle en `docs/qa/RESULTADOS.md`)
 

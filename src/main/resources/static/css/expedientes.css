@@ -102,6 +102,7 @@ dl.datos dd.vacia { color: var(--muted); font-style: italic; }
 .historial .tipo {
   font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
   padding: 4px 8px; border-radius: 4px; text-align: center; height: fit-content;
+  background: var(--paper); overflow-wrap: anywhere;   /* por si llega un tipo sin estilo propio */
 }
 .tipo.creacion { background: #E4F3EC; color: var(--ok); }
 .tipo.modificacion { background: #FFF4E0; color: #8A5A00; }
@@ -134,6 +135,7 @@ dl.datos dd.vacia { color: var(--muted); font-style: italic; }
 .pill.etapa.declarado_adoptable { background: #E4F3EC; color: #1F6F54; }
 .pill.etapa.adoptado { background: #1F6F54; color: #fff; }
 .pill.etapa.reintegrado { background: #1C5B5C; color: #fff; }
+.tipo.busqueda_familias { background: #E6ECF8; color: #24407A; }
 .tipo.estado_juridico { background: #E3F1F1; color: #1C5B5C; }
 
 /* La cabecera de la ficha suma "Etapa jurídica": cinco datos por fila */
@@ -206,6 +208,10 @@ dl.datos dd.vacia { color: var(--muted); font-style: italic; }
 /* ===== Sprint 9 · HU-08.1 · Familias compatibles ===== */
 .busqueda-familias .nota-busqueda { margin: 14px 0; font-weight: 700; }
 .busqueda-familias .tabla-envoltura { margin-top: 8px; }
+.etapa-juridica fieldset.resolucion input[type="file"] {
+  width: 100%; min-height: 46px; padding: 9px 12px; font: inherit;
+  background: #fff; border: 1.5px solid #8793A8; border-radius: 6px;
+}
 .etapa-juridica fieldset.resolucion .field.invalid input { border-color: #B3261E; }
 .busqueda-familias > .hint, #bloque-historial-juridico > .hint { margin: -6px 0 14px; color: var(--muted); font-size: .9375rem; }
 
